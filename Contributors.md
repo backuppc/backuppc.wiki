@@ -17,3 +17,12 @@ Please add Your info in alphabetical order.
 * Availability: Mostly weekends.
 
 ***
+
+### Michael Stowe
+* Nick: mstowe
+* Mail: mstowe@chicago.us.mensa.org
+* Skills: Architectures, Windows, BSD, *nix, Packaging, Pedantry
+* Languages:  C, C++, C#, Perl, Python, Java, Bash, Powershell
+* Availability: Parties and bouts of insomnia.
+
+***
