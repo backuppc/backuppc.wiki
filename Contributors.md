@@ -9,6 +9,14 @@ Please add Your info in alphabetical order.
 * Availability: Time I can devolve to this project (can be changed in future).
 
 ***
+### Alexander Moisseev
+* Nick: @moisseev
+* Mail: moiseev@mezonplus.ru
+* Skills: Mail systems, Networking, FreeBSD (including Porting)
+* Languages: Perl, JavaScript, Shell(sh); Russian
+* Availability: Almost everyday, but time is limited.
+
+***
 ### Mauro Condarelli
 * Nick: mcondarelli
 * Mail: mc5686@mclink.it
