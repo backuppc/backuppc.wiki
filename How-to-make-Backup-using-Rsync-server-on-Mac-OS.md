@@ -1,0 +1,1 @@
+This is a start page to make a how to enable rsync server on mac os and use it on backuppc
