@@ -1,4 +1,4 @@
-This guide is a start point to configure a rsync solution for backuppc
+This guide is a start point to configure a rsync server for windows this solution enable configure backuppc as rsync
 
 This guide use rsync as a server (with or whiteout ssh) to enable rsync as a server.
 
