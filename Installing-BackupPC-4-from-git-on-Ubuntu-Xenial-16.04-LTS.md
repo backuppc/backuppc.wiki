@@ -57,6 +57,8 @@ Installing BackupPC 4 is a rather long process at the moment. To make it easy, y
     update-rc.d backuppc defaults
     chmod u-s /var/www/cgi-bin/BackupPC/BackupPC_Admin
     touch /etc/BackupPC/BackupPC.users
+    sed -i "s/$Conf{CgiAdminUserGroup}.*/$Conf{CgiAdminUserGroup} = 'backuppc';/" /etc/BackupPC/config.pl
+    sed -i "s/$Conf{CgiAdminUsers}.*/$Conf{CgiAdminUsers} = 'backuppc';/" /etc/BackupPC/config.pl
     chown -R backuppc:backuppc /etc/BackupPC
     echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
     /etc/init.d/backuppc start
