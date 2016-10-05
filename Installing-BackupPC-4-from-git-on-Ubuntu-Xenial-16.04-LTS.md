@@ -1,6 +1,7 @@
 Installing BackupPC 4 is a rather long process at the moment. To make it easy, you can use this script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS cloud image. Run this as root. The script will use a single password for both your web interface and the backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment.
 
     #!/bin/bash
+    set -e
     apt-get install -q -y apache2 apache2-utils libapache2-mod-perl2 glusterfs-client par2 perl smbclient rsync tar gcc zlib1g zlib1g-dev libapache2-mod-scgi rrdtool git make perl-doc libarchive-zip-perl libfile-listing-perl libxml-rss-perl libcgi-session-perl
     echo -n "Give password or leave empty to generate one: "
     read -s PASSWORD
