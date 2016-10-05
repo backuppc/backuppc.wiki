@@ -9,5 +9,7 @@ Please bear with us! ;)
 
 [[Workflow and Policies]]
 
+[[Installing BackupPC 4 from git on Ubuntu Xenial 16.04 LTS]]
+
 [[How to make Backup using Rsync server on Windows]]
 
