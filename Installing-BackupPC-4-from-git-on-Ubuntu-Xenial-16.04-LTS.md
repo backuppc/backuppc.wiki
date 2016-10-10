@@ -63,3 +63,8 @@ chown -R backuppc:backuppc /etc/BackupPC
 echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
 /etc/init.d/backuppc start
 ```
+
+## Bugs related to this script:
+https://github.com/backuppc/backuppc/issues/27 (init.d / Fix RunDir for tmpfs systems)
+https://github.com/backuppc/backuppc/issues/28 (makeDist does not work with dash)
+--nosyntaxCheck will likely be fixed nearing stable release
