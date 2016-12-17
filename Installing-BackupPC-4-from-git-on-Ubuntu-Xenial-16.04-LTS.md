@@ -63,6 +63,7 @@ chown -R backuppc:backuppc /etc/BackupPC
 echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
 /etc/init.d/backuppc start
 ```
+Access BackupPC on http://localhost/BackupPC_Admin with user backuppc and the password that was given or generated.
 
 ## Bugs related to this script:
 https://github.com/backuppc/backuppc/issues/27 (init.d / Fix RunDir for tmpfs systems)
