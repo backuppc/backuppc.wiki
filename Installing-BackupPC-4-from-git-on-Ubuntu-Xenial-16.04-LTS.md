@@ -1,6 +1,6 @@
 ** NOTE: ** There is currently an installer bug that prevents this script from working.
 * It should be possible to clone an older snapshot from git that still works.
-* Bug: https://github.com/backuppc/backuppc
+* Bug: https://github.com/backuppc/backuppc/issues/45
 * Feel free to remove this notice when the bug is closed.
 
 Installing BackupPC 4 is a rather long process at the moment. To make it easy, you can use this script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS. Run this as root. The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment.
