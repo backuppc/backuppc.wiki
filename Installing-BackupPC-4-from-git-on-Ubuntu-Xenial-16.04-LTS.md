@@ -1,8 +1,3 @@
-** NOTE: ** There is currently an installer bug that prevents this script from working.
-* It should be possible to clone an older snapshot from git that still works.
-* Bug: https://github.com/backuppc/backuppc/issues/45
-* Feel free to remove this notice when the bug is closed.
-
 Installing BackupPC 4 is a rather long process at the moment. To make it easy, you can use this script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS. Run this as root. The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment.
 ```sh
 #!/bin/bash
@@ -57,8 +52,6 @@ a2enmod cgid
 service apache2 restart
 cp init.d/debian-backuppc /etc/init.d/backuppc
 chmod 755 /etc/init.d/backuppc
-sed -i '/test/a\ \nif [ ! -d /var/run/BackupPC ]; then\n  mkdir -p /var/run/BackupPC\n  chown backuppc:backuppc /var/run/BackupPC\n  chmod 0755 /var/run/BackupPC\nfi' /etc/init.d/backuppc
-cp init.d/debian-backuppc /etc/init.d/backuppc
 update-rc.d backuppc defaults
 chmod u-s /var/www/cgi-bin/BackupPC/BackupPC_Admin
 touch /etc/BackupPC/BackupPC.users
@@ -69,8 +62,3 @@ echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
 /etc/init.d/backuppc start
 ```
 Access BackupPC on http://localhost/BackupPC_Admin with user backuppc and the password that was given or generated.
-
-## Bugs related to this script:
-https://github.com/backuppc/backuppc/issues/27 (init.d / Fix RunDir for tmpfs systems)
-https://github.com/backuppc/backuppc/issues/28 (makeDist does not work with dash)
---nosyntaxCheck will likely be fixed nearing stable release
