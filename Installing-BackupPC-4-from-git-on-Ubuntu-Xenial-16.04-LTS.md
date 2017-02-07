@@ -35,8 +35,6 @@ cd ../rsync-bpc
 make
 make install
 cd ../backuppc
-read -p "Choose no for dash"
-dpkg-reconfigure dash
 ./makeDist --nosyntaxCheck --releasedate "`date -u "+%d %b %Y"`" --version 4.0.0git
 tar -zxf dist/BackupPC-4.0.0git.tar.gz
 cd BackupPC-4.0.0git
