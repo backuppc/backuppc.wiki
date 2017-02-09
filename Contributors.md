@@ -17,6 +17,14 @@ Please add Your info in alphabetical order.
 * Availability: Almost everyday, but time is limited.
 
 ***
+### Johan Ehnberg
+* Nick: jehnberg
+* Mail: johan@molnix.com
+* Skills: Cloud platforms, architecture, automation, project management, QA and test automation
+* Languages: Bash; English, Swedish, Finnish
+* Availability: Most weeks, but limited to the time other projects allow for
+
+***
 ### Mauro Condarelli
 * Nick: mcondarelli
 * Mail: mc5686@mclink.it
@@ -25,7 +33,6 @@ Please add Your info in alphabetical order.
 * Availability: Mostly weekends.
 
 ***
-
 ### Michael Stowe
 * Nick: mstowe
 * Mail: mstowe@chicago.us.mensa.org
