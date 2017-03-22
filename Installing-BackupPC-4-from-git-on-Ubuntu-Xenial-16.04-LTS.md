@@ -1,4 +1,4 @@
-Installing BackupPC 4 is a rather long process at the moment. To make it easy, you can use this script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS. Run this as root. The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment.
+Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use this script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS. Run this as root. The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment.
 ```sh
 #!/bin/bash
 set -e
@@ -22,6 +22,16 @@ echo "backuppc:$PASSWORD" | sudo chpasswd backuppc
 mkdir -p /var/lib/backuppc/.ssh
 chown -R backuppc:backuppc /var/lib/backuppc/.ssh
 echo -e "BatchMode yes\nStrictHostKeyChecking no" > /var/lib/backuppc/.ssh/config
+#
+# fetch the latest code for backuppc, backuppc-xs, and rsync-bpc.  Alternatively,
+# you can fetch the latest tar ball releases from:
+#     https://github.com/backuppc/backuppc/releases
+#     https://github.com/backuppc/backuppc-xs/releases
+#     https://github.com/backuppc/rsync-bpc/release
+# If you start with the released tar ball, instead of git clone and makeDist,
+# just use "tar zxf BackupPC-4.0.0.tar.gz" and then cd BackupPC-4.0.0.
+# (Similarly for backuppc-xs and rsync-bpc.)
+#
 git clone https://github.com/backuppc/backuppc.git
 git clone https://github.com/backuppc/backuppc-xs.git
 git clone https://github.com/backuppc/rsync-bpc.git
