@@ -58,7 +58,7 @@ sed -i "s/export APACHE_RUN_GROUP=www-data/export APACHE_RUN_GROUP=backuppc/" /e
 a2enconf backuppc
 a2enmod cgid
 service apache2 restart
-cp init.d/debian-backuppc /etc/init.d/backuppc
+cp systemd/init.d/debian-backuppc /etc/init.d/backuppc
 chmod 755 /etc/init.d/backuppc
 update-rc.d backuppc defaults
 chmod u-s /var/www/cgi-bin/BackupPC/BackupPC_Admin
