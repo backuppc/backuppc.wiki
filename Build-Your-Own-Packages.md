@@ -1,4 +1,4 @@
-# Debian
+# Debian / Ubuntu
 Unfortunately, there are currently no pre-build packages available for Debian and it's derivatives like Ubuntu, Mint, etc.
 
 This section outlines the steps to build your own packages to benefit from the functionality of a package manager.
