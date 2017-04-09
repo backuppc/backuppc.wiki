@@ -4,12 +4,11 @@ This is a temporary page to keep track of useful ideas and pointers, we will try
 
 Please bear with us! ;)
 
+* [[Contributors]]
+* [[Workflow and Policies]]
 
-[[Contributors]]
-
-[[Workflow and Policies]]
-
-[[Installing BackupPC 4 from git on Ubuntu Xenial 16.04 LTS]]
-
-[[How to make Backup using Rsync server on Windows]]
+## HOWTOs
+* [[Build your own Packages]]
+* [[Installing BackupPC 4 from git on Ubuntu Xenial 16.04 LTS]]
+* [[How to make Backup using Rsync server on Windows]]
 
