@@ -8,7 +8,8 @@ This section outlines the steps to build your own packages to benefit from the f
 apt -y install build-essential fakeroot
 # Add local backuppc user
 addgroup --system backuppc
-adduser --system --gecos "BackupPC" --ingroup backuppc --shell /bin/sh --home /var/lib/backuppc backuppc
+adduser --system --gecos "BackupPC" --ingroup backuppc \
+  --shell /bin/sh --home /var/lib/backuppc backuppc
 ```
 
 ## `rsync-bpc` Package
