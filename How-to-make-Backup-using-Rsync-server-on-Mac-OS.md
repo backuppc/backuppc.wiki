@@ -8,40 +8,40 @@ On Mac OsX inetd is no longer an option since processes use launchd and launchdc
 
 To launch rsyncd, The following plist (property list) file is installed as root into /Library/LaunchDaemons/org.samba.rsync.plist
 
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN"
- "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-        <key>Disabled</key>
-        <false/>
-        <key>Label</key>
-        <string>org.samba.rsync</string>
-        <key>Program</key>
-        <string>/usr/bin/rsync</string>
-        <key>ProgramArguments</key>
-        <array>
-                <string>/usr/bin/rsync</string>
-                <string>--daemon</string>
-                <string>--config=/etc/rsync/rsyncd.conf</string>
-        </array>
-        <key>inetdCompatibility</key>
-        <dict>
-                <key>Wait</key>
-                <false/>
-        </dict>
-                <key>Sockets</key>
-                <dict>
-                        <key>Listeners</key>
-                        <dict>
-                                <key>SockServiceName</key>
-                                <string>rsync</string>
-                                <key>SockType</key>
-                                <string>stream</string>
-                        </dict>
-                </dict>
-</dict>
-</plist>
+> <?xml version="1.0" encoding="UTF-8"?>
+> <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN"
+>  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+> <plist version="1.0">
+> <dict>
+>         <key>Disabled</key>
+>         <false/>
+>         <key>Label</key>
+>         <string>org.samba.rsync</string>
+>         <key>Program</key>
+>         <string>/usr/bin/rsync</string>
+>         <key>ProgramArguments</key>
+>         <array>
+>                 <string>/usr/bin/rsync</string>
+>                 <string>--daemon</string>
+>                 <string>--config=/etc/rsync/rsyncd.conf</string>
+>         </array>
+>         <key>inetdCompatibility</key>
+>         <dict>
+>                 <key>Wait</key>
+>                 <false/>
+>         </dict>
+>                 <key>Sockets</key>
+>                 <dict>
+>                         <key>Listeners</key>
+>                         <dict>
+>                                 <key>SockServiceName</key>
+>                                 <string>rsync</string>
+>                                 <key>SockType</key>
+>                                 <string>stream</string>
+>                         </dict>
+>                 </dict>
+> </dict>
+> </plist>
 The following is an example of a rsyncd.conf, located in /etc/rsync/rsyncd.conf as specified in the previous XML configuration file:
 
 pid file = /var/run/rsyncd.pid
