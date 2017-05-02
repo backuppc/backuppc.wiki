@@ -54,10 +54,14 @@ Unofficial pre-build packages are available. Use at your own risk.
 
 ## Ubuntu 16.04 LTS
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc-xs_0.53_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc_4.1.1_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc_4.1.2_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/rsync-bpc_3.0.9.6_amd64.deb
+### Older Versions
+* * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc_4.1.1_amd64.deb
 
 ## Ubuntu 16.10
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1610/backuppc-xs_0.53_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1610/backuppc_4.1.1_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1610/backuppc_4.1.2_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1610/rsync-bpc_3.0.9.6_amd64.deb
+### Older Versions
+* * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1610/backuppc_4.1.1_amd64.deb
