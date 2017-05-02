@@ -11,4 +11,5 @@ Please bear with us! ;)
 * [[Build your own Packages]]
 * [[Installing BackupPC 4 from git on Ubuntu Xenial 16.04 LTS]]
 * [[How to make Backup using Rsync server on Windows]]
+* [[How to make Backup using Rsync server on MAC/OS]]
 
