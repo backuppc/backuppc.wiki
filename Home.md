@@ -10,6 +10,7 @@ Please bear with us! ;)
 ## HOWTOs
 * [[Build your own Packages]]
 * [[Installing BackupPC 4 from git on Ubuntu Xenial 16.04 LTS]]
+* [[How to use BackupPC with setuid on Debian with a setuid LSB executable]]
 * [[How to make Backup using Rsync server on Windows]]
 * [[How to make Backup using Rsync server on MAC/OS]]
 
