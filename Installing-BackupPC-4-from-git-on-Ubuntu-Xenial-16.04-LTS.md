@@ -1,11 +1,9 @@
 The following page outlines how to install BackupPC 4 from the latest git sources.
-There is also a HowTo to [[Build Your Own Packages]]!
+For instructions on building packages, see [[Build Your Own Packages]]
 
 Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use one of the following script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS.
 
-The easiest way is to run this as root.
-
-The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment.
+The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment. Run it with root pribileges.
 ```sh
 #!/bin/bash
 set -e
@@ -36,7 +34,7 @@ echo -e "BatchMode yes\nStrictHostKeyChecking no" > /var/lib/backuppc/.ssh/confi
 #     https://github.com/backuppc/backuppc-xs/releases
 #     https://github.com/backuppc/rsync-bpc/release
 # If you start with the released tar ball, instead of git clone and makeDist,
-# just use "tar zxf BackupPC-4.0.0.tar.gz" and then cd BackupPC-4.0.0.
+# just use "tar zxf BackupPC-4.1.2.tar.gz" and then cd BackupPC-4.1.2.
 # (Similarly for backuppc-xs and rsync-bpc.)
 #
 git clone https://github.com/backuppc/backuppc.git
@@ -52,9 +50,9 @@ cd ../rsync-bpc
 make
 make install
 cd ../backuppc
-./makeDist --nosyntaxCheck --releasedate "`date -u "+%d %b %Y"`" --version 4.0.0git
-tar -zxf dist/BackupPC-4.0.0git.tar.gz
-cd BackupPC-4.0.0git
+./makeDist --nosyntaxCheck --releasedate "`date -u "+%d %b %Y"`" --version 4.1.2git
+tar -zxf dist/BackupPC-4.1.2git.tar.gz
+cd BackupPC-4.1.2git
 ./configure.pl --batch --cgi-dir /var/www/cgi-bin/BackupPC --data-dir /var/lib/backuppc --hostname backuppc --html-dir /var/www/html/BackupPC --html-dir-url /BackupPC --install-dir /usr/local/BackupPC
 cp httpd/BackupPC.conf /etc/apache2/conf-available/backuppc.conf
 sed -i "/deny\ from\ all/d" /etc/apache2/conf-available/backuppc.conf
