@@ -7,6 +7,9 @@ The script will use a single password for both your web interface backuppc user 
 ```sh
 #!/bin/bash
 set -e
+bpcver=4.1.2 
+bpcxsver=0.53
+rsyncbpcver=3.0.9.6
 apt-get install -q -y apache2 apache2-utils libapache2-mod-perl2 glusterfs-client par2 perl smbclient rsync tar gcc zlib1g zlib1g-dev libapache2-mod-scgi rrdtool git make perl-doc libarchive-zip-perl libfile-listing-perl libxml-rss-perl libcgi-session-perl
 echo -n "Give password or leave empty to generate one: "
 read -s PASSWORD
@@ -27,32 +30,43 @@ echo "backuppc:$PASSWORD" | sudo chpasswd backuppc
 mkdir -p /var/lib/backuppc/.ssh
 chown -R backuppc:backuppc /var/lib/backuppc/.ssh
 echo -e "BatchMode yes\nStrictHostKeyChecking no" > /var/lib/backuppc/.ssh/config
-#
-# fetch the latest code for backuppc, backuppc-xs, and rsync-bpc.  Alternatively,
-# you can fetch the latest tar ball releases from:
-#     https://github.com/backuppc/backuppc/releases
-#     https://github.com/backuppc/backuppc-xs/releases
-#     https://github.com/backuppc/rsync-bpc/release
-# If you start with the released tar ball, instead of git clone and makeDist,
-# just use "tar zxf BackupPC-4.1.2.tar.gz" and then cd BackupPC-4.1.2.
-# (Similarly for backuppc-xs and rsync-bpc.)
-#
-git clone https://github.com/backuppc/backuppc.git
-git clone https://github.com/backuppc/backuppc-xs.git
-git clone https://github.com/backuppc/rsync-bpc.git
-cd backuppc-xs
+
+# Fetch latest stable releases
+wget https://github.com/backuppc/backuppc-xs/releases/download/$bpcxsver/BackupPC-XS-$bpcxsver.tar.gz
+wget https://github.com/backuppc/rsync-bpc/releases/download/$rsyncbpcver/rsync-bpc-$rsyncbpcver.tar.gz
+wget https://github.com/backuppc/backuppc/releases/download/$bpcver/BackupPC-$bpcver.tar.gz
+tar -zxf BackupPC-XS-$bpcxsver.tar.gz
+tar -zxf rsync-bpc-$rsyncbpcver.tar.gz
+tar -zxf BackupPC-$bpcver.tar.gz
+cd BackupPC-XS-$bpcxsver
 perl Makefile.PL
 make
 make test
 make install
-cd ../rsync-bpc
+cd ../rsync-bpc-$rsyncbpcver
 ./configure
 make
 make install
-cd ../backuppc
-./makeDist --nosyntaxCheck --releasedate "`date -u "+%d %b %Y"`" --version 4.1.2git
-tar -zxf dist/BackupPC-4.1.2git.tar.gz
-cd BackupPC-4.1.2git
+cd ../BackupPC-$bpcver
+
+# To fetch the latest development code instead, replace the above section with:
+#git clone https://github.com/backuppc/backuppc.git
+#git clone https://github.com/backuppc/backuppc-xs.git
+#git clone https://github.com/backuppc/rsync-bpc.git
+#cd backuppc-xs
+#perl Makefile.PL
+#make
+#make test
+#make install
+#cd ../rsync-bpc
+#./configure
+#make
+#make install
+#cd ../backuppc
+#./makeDist --nosyntaxCheck --releasedate "`date -u "+%d %b %Y"`" --version ${bpcver}git
+#tar -zxf dist/BackupPC-${bpcver}git.tar.gz
+#cd BackupPC-${bpcver}git
+
 ./configure.pl --batch --cgi-dir /var/www/cgi-bin/BackupPC --data-dir /var/lib/backuppc --hostname backuppc --html-dir /var/www/html/BackupPC --html-dir-url /BackupPC --install-dir /usr/local/BackupPC
 cp httpd/BackupPC.conf /etc/apache2/conf-available/backuppc.conf
 sed -i "/deny\ from\ all/d" /etc/apache2/conf-available/backuppc.conf
@@ -72,6 +86,6 @@ sed -i "s/$Conf{CgiAdminUserGroup}.*/$Conf{CgiAdminUserGroup} = 'backuppc';/" /e
 sed -i "s/$Conf{CgiAdminUsers}.*/$Conf{CgiAdminUsers} = 'backuppc';/" /etc/BackupPC/config.pl
 chown -R backuppc:backuppc /etc/BackupPC
 echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
-/etc/init.d/backuppc start
+service backuppc start
 ```
 Access BackupPC on http://localhost/BackupPC_Admin with user backuppc and the password that was given or generated.
