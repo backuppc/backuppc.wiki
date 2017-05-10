@@ -28,8 +28,12 @@ ln -s /srv/backuppc/ /var/lib/backuppc
 adduser --system --home /var/lib/backuppc --group --disabled-password --shell /bin/false backuppc
 echo "backuppc:$PASSWORD" | sudo chpasswd backuppc
 mkdir -p /var/lib/backuppc/.ssh
-chown -R backuppc:backuppc /var/lib/backuppc/.ssh
+chmod 700 /var/lib/backuppc/.ssh
 echo -e "BatchMode yes\nStrictHostKeyChecking no" > /var/lib/backuppc/.ssh/config
+ssh-keygen -q -t rsa -b 4096 -N '' -C "BackupPC key" -f /var/lib/backuppc/.ssh/id_rsa
+chmod 600 /var/lib/backuppc/.ssh/id_rsa
+chmod 644 /var/lib/backuppc/.ssh/id_rsa.pub
+chown -R backuppc:backuppc /var/lib/backuppc/.ssh
 
 # Fetch latest stable releases
 wget https://github.com/backuppc/backuppc-xs/releases/download/$bpcxsver/BackupPC-XS-$bpcxsver.tar.gz
