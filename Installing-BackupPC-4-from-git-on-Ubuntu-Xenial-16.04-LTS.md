@@ -1,5 +1,5 @@
-The following page outlines how to install BackupPC 4 from the latest git sources.
-For instructions on building packages, see [[Build Your Own Packages]]
+The following page outlines how to install BackupPC 4 from the latest official release tarball or from git.
+For instructions on building packages, see [[Build Your Own Packages]].
 
 Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use one of the following script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS.
 
