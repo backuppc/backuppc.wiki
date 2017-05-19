@@ -1,9 +1,10 @@
 The following page outlines how to install BackupPC 4 from the latest official release tarball or from git.
 For instructions on building packages, see [[Build Your Own Packages]].
 
-Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use one of the following script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS.
+Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use the following script to install a dedicated BackupPC 4 server on a clean Ubuntu Xenial 16.04 LTS.
 
-The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment. Run it with root pribileges.
+The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment. Run it with root privileges.
+
 ```sh
 #!/bin/bash
 set -e
@@ -78,6 +79,7 @@ sed -i "/deny\,allow/d" /etc/apache2/conf-available/backuppc.conf
 sed -i "/allow\ from/d" /etc/apache2/conf-available/backuppc.conf
 sed -i "s/export APACHE_RUN_USER=www-data/export APACHE_RUN_USER=backuppc/" /etc/apache2/envvars
 sed -i "s/export APACHE_RUN_GROUP=www-data/export APACHE_RUN_GROUP=backuppc/" /etc/apache2/envvars
+echo '<html><head><meta http-equiv="refresh" content="0; url=/BackupPC_Admin"></head></html>' > /var/www/html/index.html
 a2enconf backuppc
 a2enmod cgid
 service apache2 restart
@@ -92,4 +94,5 @@ chown -R backuppc:backuppc /etc/BackupPC
 echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
 service backuppc start
 ```
+
 Access BackupPC on http://localhost/BackupPC_Admin with user backuppc and the password that was given or generated.
