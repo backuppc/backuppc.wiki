@@ -77,10 +77,10 @@ cd ../BackupPC-$bpcver
 # When installing, use this
 ./configure.pl --batch --cgi-dir /var/www/cgi-bin/BackupPC --data-dir /var/lib/backuppc --hostname backuppc --html-dir /var/www/html/BackupPC --html-dir-url /BackupPC --install-dir /usr/local/BackupPC
 
-# When upgrading use this instead:
+# When upgrading, use this instead:
 # configure.pl --batch --config-path /etc/BackupPC/config.pl
 
-# The following are good to also when upgrading, unless you have modified the files yourself
+# The following is good also when upgrading, unless you have modified the files yourself
 cp httpd/BackupPC.conf /etc/apache2/conf-available/backuppc.conf
 sed -i "/deny\ from\ all/d" /etc/apache2/conf-available/backuppc.conf
 sed -i "/deny\,allow/d" /etc/apache2/conf-available/backuppc.conf
