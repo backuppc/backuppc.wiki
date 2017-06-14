@@ -78,7 +78,7 @@ cd ../BackupPC-$bpcver
 ./configure.pl --batch --cgi-dir /var/www/cgi-bin/BackupPC --data-dir /var/lib/backuppc --hostname backuppc --html-dir /var/www/html/BackupPC --html-dir-url /BackupPC --install-dir /usr/local/BackupPC
 
 # When upgrading, use this instead:
-# configure.pl --batch --config-path /etc/BackupPC/config.pl
+# ./configure.pl --batch --config-path /etc/BackupPC/config.pl
 
 # The following is good also when upgrading, unless you have modified the files yourself
 cp httpd/BackupPC.conf /etc/apache2/conf-available/backuppc.conf
