@@ -11,6 +11,8 @@ set -e
 bpcver=4.1.3
 bpcxsver=0.55
 rsyncbpcver=3.0.9.7
+
+# Needed only when installing
 apt-get install -q -y apache2 apache2-utils libapache2-mod-perl2 glusterfs-client par2 perl smbclient rsync tar sendmail gcc zlib1g zlib1g-dev libapache2-mod-scgi rrdtool git make perl-doc libarchive-zip-perl libfile-listing-perl libxml-rss-perl libcgi-session-perl
 echo -n "Give password or leave empty to generate one: "
 read -s PASSWORD
@@ -36,7 +38,7 @@ chmod 600 /var/lib/backuppc/.ssh/id_rsa
 chmod 644 /var/lib/backuppc/.ssh/id_rsa.pub
 chown -R backuppc:backuppc /var/lib/backuppc/.ssh
 
-# Fetch latest stable releases
+# Fetch and install latest stable releases
 wget https://github.com/backuppc/backuppc-xs/releases/download/$bpcxsver/BackupPC-XS-$bpcxsver.tar.gz
 wget https://github.com/backuppc/rsync-bpc/releases/download/$rsyncbpcver/rsync-bpc-$rsyncbpcver.tar.gz
 wget https://github.com/backuppc/backuppc/releases/download/$bpcver/BackupPC-$bpcver.tar.gz
@@ -54,7 +56,7 @@ make
 make install
 cd ../BackupPC-$bpcver
 
-# To fetch the latest development code instead, replace the above section with:
+# To fetch and install the latest development code instead, replace the above section with:
 #git clone https://github.com/backuppc/backuppc.git
 #git clone https://github.com/backuppc/backuppc-xs.git
 #git clone https://github.com/backuppc/rsync-bpc.git
@@ -72,7 +74,13 @@ cd ../BackupPC-$bpcver
 #tar -zxf dist/BackupPC-${bpcver}git.tar.gz
 #cd BackupPC-${bpcver}git
 
+# When installing, use this
 ./configure.pl --batch --cgi-dir /var/www/cgi-bin/BackupPC --data-dir /var/lib/backuppc --hostname backuppc --html-dir /var/www/html/BackupPC --html-dir-url /BackupPC --install-dir /usr/local/BackupPC
+
+# When upgrading use this instead:
+# configure.pl --batch --config-path /etc/BackupPC/config.pl
+
+# The following are good to also when upgrading, unless you have modified the files yourself
 cp httpd/BackupPC.conf /etc/apache2/conf-available/backuppc.conf
 sed -i "/deny\ from\ all/d" /etc/apache2/conf-available/backuppc.conf
 sed -i "/deny\,allow/d" /etc/apache2/conf-available/backuppc.conf
@@ -91,7 +99,10 @@ touch /etc/BackupPC/BackupPC.users
 sed -i "s/$Conf{CgiAdminUserGroup}.*/$Conf{CgiAdminUserGroup} = 'backuppc';/" /etc/BackupPC/config.pl
 sed -i "s/$Conf{CgiAdminUsers}.*/$Conf{CgiAdminUsers} = 'backuppc';/" /etc/BackupPC/config.pl
 chown -R backuppc:backuppc /etc/BackupPC
+
+# Needed only when installing
 echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
+
 service backuppc start
 ```
 
