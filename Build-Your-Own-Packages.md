@@ -37,7 +37,7 @@ dpkg-buildpackage -uc -us
 ```sh
 cd $HOME
 # Install backuppc for 
-dpkg -i ../backuppc-xs*deb
+dpkg -i $HOME/backuppc-xs*deb
 git clone https://github.com/raoulbhatia/backuppc backuppc
 apt install -y debhelper backuppc-xs libtime-parsedate-perl libxml-rss-perl libcgi-pm-perl libarchive-zip-perl
 cd backuppc && git checkout DEBIAN
