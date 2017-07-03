@@ -9,8 +9,8 @@ The script will use a single password for both your web interface backuppc user 
 #!/bin/bash
 set -e
 bpcver=4.1.3
-bpcxsver=0.55
-rsyncbpcver=3.0.9.7
+bpcxsver=0.56
+rsyncbpcver=3.0.9.8
 
 # Needed only when installing
 apt-get install -q -y apache2 apache2-utils libapache2-mod-perl2 glusterfs-client par2 perl smbclient rsync tar sendmail gcc zlib1g zlib1g-dev libapache2-mod-scgi rrdtool git make perl-doc libarchive-zip-perl libfile-listing-perl libxml-rss-perl libcgi-session-perl
