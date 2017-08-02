@@ -14,3 +14,7 @@ Please bear with us! ;)
 * [[How to make Backup using Rsync server on Windows]]
 * [[How to make Backup using Rsync server on MAC/OS]]
 
+## Community
+* [Users mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-users)
+* [Developers mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-devel)
+* [Issue tracker](https://github.com/backuppc/backuppc/issues)
