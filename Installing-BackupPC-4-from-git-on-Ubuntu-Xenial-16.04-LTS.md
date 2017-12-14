@@ -111,6 +111,3 @@ service backuppc start
 ```
 
 Access BackupPC on http://localhost/BackupPC_Admin with user backuppc and the password that was given or generated.
-
-
-```
