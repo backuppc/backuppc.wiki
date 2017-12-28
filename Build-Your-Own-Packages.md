@@ -58,9 +58,10 @@ sudo -i apt-get -f install
 Unofficial pre-build packages are available. Use at your own risk.
 
 ## Ubuntu 16.04 LTS
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc_4.1.3_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc-xs_0.55_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/rsync-bpc_3.0.9.8_amd64.deb
+Untested. Personally, I run a more recent Ubuntu release ;-)
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc_4.1.5_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc-xs_0.57_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/rsync-bpc_3.0.9.11_amd64.deb
 
 ## Ubuntu 16.10
 Outdated
