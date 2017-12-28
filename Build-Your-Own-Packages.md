@@ -69,6 +69,12 @@ Outdated
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1610/rsync-bpc_3.0.9.6_amd64.deb
 
 ## Ubuntu 17.04
+Outdated
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1704/backuppc_4.1.3_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1704/backuppc-xs_0.56_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1704/rsync-bpc_3.0.9.8_amd64.deb
+
+## Ubuntu 17.10
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/backuppc_4.1.5_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/backuppc-xs_0.57_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/rsync-bpc_3.0.9.11_amd64.deb
