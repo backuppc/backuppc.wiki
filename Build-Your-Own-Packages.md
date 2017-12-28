@@ -7,7 +7,9 @@ Unfortunately, there are currently no pre-build packages available for Debian an
 This section outlines the steps to build your own packages to benefit from the functionality of a package manager.
 
 ## Build Preparations
-```sh 
+```sh
+# Update APT repositories and install build tools
+sudo -i apt update
 sudo -i apt -y install build-essential fakeroot
 # Add local backuppc user
 sudo -i addgroup --system backuppc
