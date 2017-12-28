@@ -8,10 +8,10 @@ This section outlines the steps to build your own packages to benefit from the f
 
 ## Build Preparations
 ```sh 
-apt -y install build-essential fakeroot
+sudo -i apt -y install build-essential fakeroot
 # Add local backuppc user
-addgroup --system backuppc
-adduser --system --gecos "BackupPC" --ingroup backuppc \
+sudo -i addgroup --system backuppc
+sudo -i adduser --system --gecos "BackupPC" --ingroup backuppc \
   --shell /bin/sh --home /var/lib/backuppc backuppc
 ```
 
@@ -19,18 +19,18 @@ adduser --system --gecos "BackupPC" --ingroup backuppc \
 ```sh
 cd $HOME
 git clone https://github.com/raoulbhatia/rsync-bpc rsync-bpc
-apt -y install debhelper autoconf zlib1g-dev libpopt-dev libacl1-dev libattr1-dev
+sudo -i apt -y install debhelper autoconf zlib1g-dev libpopt-dev libacl1-dev libattr1-dev
 cd rsync-bpc && git checkout 3.0.9.8-DEBIAN
-dpkg-buildpackage -uc -us
+fakeroot dpkg-buildpackage -uc -us
 ```
 
 ## `backuppc-xs` Package
 ```sh
 cd $HOME
 git clone https://github.com/raoulbhatia/backuppc-xs backuppc-xs
-apt -y install debhelper autotools-dev
+sudo -i apt -y install debhelper autotools-dev
 cd backuppc-xs && git checkout DEBIAN
-dpkg-buildpackage -uc -us
+fakeroot dpkg-buildpackage -uc -us
 ```
 
 ## `backuppc` Package
@@ -39,17 +39,17 @@ cd $HOME
 # Install backuppc for 
 dpkg -i $HOME/backuppc-xs*.deb
 git clone https://github.com/raoulbhatia/backuppc backuppc
-apt install -y debhelper backuppc-xs libtime-parsedate-perl libxml-rss-perl libcgi-pm-perl libarchive-zip-perl
+sudo -i apt install -y debhelper backuppc-xs libtime-parsedate-perl libxml-rss-perl libcgi-pm-perl libarchive-zip-perl
 cd backuppc && git checkout DEBIAN
-dpkg-buildpackage -uc -us
+fakeroot dpkg-buildpackage -uc -us
 ```
 
 ## Install the Packages
 ```sh
 ls -al $HOME/*.deb
 
-dpkg -i $HOME/*.deb
-apt-get -f install
+sudo -i dpkg -i $HOME/*.deb
+sudo -i apt-get -f install
 ```
 
 # Downloads
