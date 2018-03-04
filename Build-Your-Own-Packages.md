@@ -22,7 +22,7 @@ sudo -i adduser --system --gecos "BackupPC" --ingroup backuppc \
 cd $HOME
 git clone https://github.com/raoulbhatia/rsync-bpc rsync-bpc
 sudo -i apt -y install debhelper autoconf zlib1g-dev libpopt-dev libacl1-dev libattr1-dev
-cd rsync-bpc && git checkout 3.0.9.11-DEBIAN
+cd rsync-bpc && git checkout 3.0.9.12-DEBIAN
 fakeroot dpkg-buildpackage -uc -us
 ```
 
