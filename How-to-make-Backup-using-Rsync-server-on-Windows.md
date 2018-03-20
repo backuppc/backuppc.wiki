@@ -18,3 +18,19 @@ I have a version of Deltacopy to support UTF-8 to be download here. www.pk25.com
 You can replace this version with the instalation and use to copy you UTF-8 folders on backuppc
 
 The standard configuration will be on backuppc: rysncd
+
+This is a example of rsync running  on windows machine on C:\DeltaCopy\deltacd.conf
+
+`use chroot = false`
+`strict modes = false`
+`charset = utf-8`
+`uid = 0 `
+`gid = 0 `
+
+`[Trabajos]`
+
+    `path = /cygdrive/c/Users/ediazzro/Documents`
+    `comment = Directorio Trabajo`
+    `read only = false`
+    `auth users = ediaz`
+    `secrets file = /cygdrive/c/DeltaCopy/secrets/Trabajos.contrasena`
