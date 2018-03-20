@@ -21,14 +21,14 @@ The standard configuration will be on backuppc: rysncd
 
 This is a example of rsync running  on windows machine on C:\DeltaCopy\deltacd.conf
 
-[deltacd.conf]
+
 use chroot = false
 strict modes = false
 charset = utf-8
 uid = 0 
 gid = 0 
 
-\[Trabajos\]
+[Trabajos]
 
     path = /cygdrive/c/Users/user/Documents
     comment = Directorio Trabajo
