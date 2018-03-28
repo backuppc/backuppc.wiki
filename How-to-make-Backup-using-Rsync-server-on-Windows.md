@@ -9,9 +9,9 @@ Is use a rsync emulator called DeltaCopy
 
 DeltaCopy, http://www.aboutmyip.com/AboutMyXApp/DeltaCopy.jsp
 
-Deltacopy is a rsync warper you can use rsync as a server (on the windows machine).
+Deltacopy is a rsync wrapper you can use rsync as a server (on the windows machine).
 
-If you need use some some UTF-8 caracters you can use a modify version of cgywin to support UTF-8.
+If you need use some some UTF-8 characters you can use a modify version of cgywin to support UTF-8.
 
 I have a version of Deltacopy to support UTF-8 to be download here. www.pk25.com/varios/DeltaCopy.7z
 
