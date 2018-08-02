@@ -67,3 +67,8 @@ Untested. Personally, I run a more recent Ubuntu release ;-)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/backuppc_4.1.5_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/backuppc-xs_0.57_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/rsync-bpc_3.0.9.12_amd64.deb
+
+## Debian 10.0 Buster (Testing)
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/backuppc-xs_0.57_amd64.
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/backuppc_4.2.1_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/rsync-bpc_3.0.9.12_amd64.deb
