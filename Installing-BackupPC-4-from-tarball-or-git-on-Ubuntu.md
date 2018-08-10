@@ -1,16 +1,17 @@
-The following page outlines how to install BackupPC 4 from the latest official release tarballs or from git.
-For instructions on building packages, see [[Build Your Own Packages]].
+The following page outlines how to install BackupPC 4 from the latest official release tarballs or from git. For instructions on building packages, see [[Build Your Own Packages]].
 
-Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use the following script to install a dedicated BackupPC 4 server. The script is tested on a clean Ubuntu Xenial 16.04 LTS installation, but should work on most Debian-derived distributions.
+These instructions are tested on Ubuntu Xenial 16.04 LTS and Ubuntu Bionic 18.04 LTS. The script will likely work on other versions and on most other Debian-derived distributions as well.
+
+Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use the following script to install a dedicated BackupPC 4 server. The script is tested on a clean installation, so beware of any conflicting web sites if you are not installing on a dedicated server.
 
 The script will use a single password for both your web interface backuppc user and the local backuppc user. It also allows any client to connect, so make sure to tune security settings for a production environment. Run it with root privileges (i.e. `sudo bash installbackuppc` or `chmod 755 installbackuppc && sudo ./installbackuppc` if you saved the script as `installbackuppc`).
 
 ```sh
 #!/bin/bash
 set -e
-bpcver=4.1.5
+bpcver=4.2.1
 bpcxsver=0.57
-rsyncbpcver=3.0.9.11
+rsyncbpcver=3.0.9.12
 
 # Needed only when installing
 apt-get install -q -y apache2 apache2-utils libapache2-mod-perl2 glusterfs-client par2 perl smbclient rsync tar sendmail gcc zlib1g zlib1g-dev libapache2-mod-scgi rrdtool git make perl-doc libarchive-zip-perl libfile-listing-perl libxml-rss-perl libcgi-session-perl
