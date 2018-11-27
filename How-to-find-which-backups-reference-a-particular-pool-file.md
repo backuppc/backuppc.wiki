@@ -19,9 +19,9 @@ BackupPC_poolCntPrint $TOPDIR/cpool/e6/poolCnt | egrep e73d8ba4dbc119e8040dc3103
 ```
 That file is referenced 1436 times across all the hosts and all the backups.
 
-Now let's find which hosts reference that file.  Each host has 128 reference count files (one for each first-level directory, although empty ones will be missing) stored in the `refCnt` subdirectory in each host's directory (eg, `$TOPDIR/pc/HOST/refCnt`).  In our example, the first-level directory is `e6`, so the pool count file for a specific HOST is:
+Now let's find which hosts reference that file.  Each host has 128 reference count files (one for each first-level directory, although empty ones will be missing) stored in the `refCnt` subdirectory in each host's directory (eg, `$TOPDIR/pc/HOST/refCnt`).  In our example, the first-level directory is `e6`, so the pool count file for a specific host HOST8 is:
 ```
-BackupPC_poolCntPrint $TOPDIR/pc/HOST/refCnt/poolCnt.1.e6 | egrep e73d8ba4dbc119e8040dc3103c7fd33f
+BackupPC_poolCntPrint $TOPDIR/pc/HOST8/refCnt/poolCnt.1.e6 | egrep e73d8ba4dbc119e8040dc3103c7fd33f
     e73d8ba4dbc119e8040dc3103c7fd33f => 796
 ```
 The "1" suffix to `poolCnt` is the compression on/off flag (it would be "0" if compression was off), and `e6` is the first byte of the digest anded with `0xfe`.  This particular host references that file 796 times.
