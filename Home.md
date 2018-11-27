@@ -13,6 +13,7 @@ Please bear with us! ;)
 * [[How to use BackupPC with setuid on Debian with a setuid LSB executable]]
 * [[How to make Backup using Rsync server on Windows]]
 * [[How to make Backup using Rsync server on MAC/OS]]
+* [[How to find which backups reference a particular pool file]]
 
 ## Community
 * [Users mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-users)
