@@ -1,6 +1,6 @@
 Sometimes you might want to find out which backups reference a particular pool file.  Pool files are referenced in the `attrib` files (one per backup directory), but there is no simple way to go from a pool file back the other way.
 
-Let's do an example.  Imagine you are looking for backups that reference a pool file with a digest (file name) of 
+Let's do an example for a 4.x installation.  Imagine you are looking for backups that reference a pool file with a digest (file name) of 
 `e73d8ba4dbc119e8040dc3103c7fd33f`.  Let's assume
 ```
 TOPDIR=/data/BackupPC       # bash, or...
