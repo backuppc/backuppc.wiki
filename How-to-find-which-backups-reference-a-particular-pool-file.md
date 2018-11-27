@@ -19,7 +19,7 @@ BackupPC_poolCntPrint $TOPDIR/cpool/e6/poolCnt | egrep e73d8ba4dbc119e8040dc3103
 ```
 That file is referenced 1436 times across all the hosts and all the backups.
 
-Now let's find which hosts reference that file.  Each host has 128 reference count files (one of each first-level directory) stored in the `refCnt` subdirectory in each host's directory (eg, `$TOPDIR/pc/HOST/refCnt`).  In our example, the first-level directory is `e6`, so the pool count file for a specific HOST is:
+Now let's find which hosts reference that file.  Each host has 128 reference count files (one for each first-level directory, although empty ones will be missing) stored in the `refCnt` subdirectory in each host's directory (eg, `$TOPDIR/pc/HOST/refCnt`).  In our example, the first-level directory is `e6`, so the pool count file for a specific HOST is:
 ```
 BackupPC_poolCntPrint $TOPDIR/pc/HOST/refCnt/poolCnt.1.e6 | egrep e73d8ba4dbc119e8040dc3103c7fd33f
     e73d8ba4dbc119e8040dc3103c7fd33f => 796
