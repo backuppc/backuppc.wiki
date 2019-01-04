@@ -14,6 +14,7 @@ bpcxsver=0.58
 rsyncbpcver=3.0.9.13
 
 # Needed only when installing
+apt-get update
 apt-get install -q -y apache2 apache2-utils libapache2-mod-perl2 glusterfs-client par2 perl smbclient rsync tar sendmail gcc zlib1g zlib1g-dev libapache2-mod-scgi rrdtool git make perl-doc libarchive-zip-perl libfile-listing-perl libxml-rss-perl libcgi-session-perl
 echo -n "Give password or leave empty to generate one: "
 read -s PASSWORD
