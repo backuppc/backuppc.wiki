@@ -112,4 +112,4 @@ echo $PASSWORD | htpasswd -i /etc/BackupPC/BackupPC.users backuppc
 service backuppc start
 ```
 
-Access BackupPC on http://localhost/BackupPC_Admin with user backuppc and the password that was given or generated.
+Access BackupPC on http://localhost/BackupPC_Admin (case sensitive) with user backuppc and the password that was given or generated.
