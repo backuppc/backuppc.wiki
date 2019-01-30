@@ -89,7 +89,7 @@ Untested. Personally, I run a more recent Ubuntu release ;-)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/rsync-bpc_3.0.9.12_amd64.deb
 
 ## Debian 9.x Stretch (Stable) Testers wanted!
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/backuppc_4.3.0-1_amd64.deb **WIP** (testers wanted!)
+backuppc_4.3.0 **WIP**
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/libbackuppc-xs-perl_0.58-1_amd64.deb (replaces/breaks backuppc-xs) (testers wanted!)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/rsync-bpc_3.0.9.13_amd64.deb (testers wanted!)
 
