@@ -60,14 +60,14 @@ sudo -i apt-get -f install
 # Downloads
 Unofficial, pre-build packages are available. Use at your own risk!
 
-## Ubuntu 18.04 Testers wanted!
+## Ubuntu 18.04 LTS (Bionic Beaver) Testers wanted!
 I'd like to request testers for the following packages
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc_4.3.0-1_amd64.deb (testers wanted!)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/libbackuppc-xs-perl_0.58-1_amd64.deb (testers wanted!)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.13_amd64.deb (testers wanted!)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc-xs_0.58-1_all.deb (testers wanted!)
 
-## Ubuntu 18.04 Tested
+## Ubuntu 18.04 LTS (Bionic Beaver) Tested
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc_4.2.1_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc-xs_0.57_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.12_amd64.deb
@@ -87,6 +87,12 @@ Untested. Personally, I run a more recent Ubuntu release ;-)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/backuppc-xs_0.57_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/backuppc_4.2.1_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/rsync-bpc_3.0.9.12_amd64.deb
+
+## Debian 9.x Stretch (Stable) Testers wanted!
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/backuppc_4.3.0-1_amd64.deb **WIP** (testers wanted!)
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/libbackuppc-xs-perl_0.58-1_amd64.deb (replaces/breaks backuppc-xs) (testers wanted!)
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/rsync-bpc_3.0.9.13_amd64.deb (testers wanted!)
+
 
 ## Debian 9.x Stretch (Stable)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/backuppc-xs_0.57_amd64.deb
