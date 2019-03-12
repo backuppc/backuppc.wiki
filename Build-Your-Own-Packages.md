@@ -13,7 +13,7 @@ This section outlines the steps to build your own packages to benefit from the f
 ```sh
 # Update APT repositories and install build tools
 sudo -i apt update
-sudo -i apt -y install build-essential fakeroot git
+sudo -i apt -y install build-essential fakeroot git sudo
 # Add local backuppc user
 sudo -i addgroup --system backuppc
 sudo -i adduser --system --gecos "BackupPC" --ingroup backuppc \
@@ -29,12 +29,13 @@ cd rsync-bpc && git checkout 3.0.9.12-DEBIAN
 fakeroot dpkg-buildpackage -uc -us
 ```
 
-## `backuppc-xs` Package
+## `libbackuppc-xs-perl` Package
+(supersedes backuppc-xs and align with Debian, see http://packages.debian.org/libbackuppc-xs-perl)
 ```sh
 cd $HOME
-git clone https://github.com/raoulbhatia/backuppc-xs backuppc-xs
-sudo -i apt -y install debhelper autotools-dev
-cd backuppc-xs && git checkout DEBIAN
+git clone https://github.com/raoulbhatia/libbackuppc-xs-perl libbackuppc-xs-perl
+sudo -i apt -y install debhelper zlib1g-dev
+cd libbackuppc-xs-perl
 fakeroot dpkg-buildpackage -uc -us
 ```
 
