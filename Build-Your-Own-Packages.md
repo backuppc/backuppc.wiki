@@ -44,7 +44,7 @@ fakeroot dpkg-buildpackage -uc -us
 ```sh
 cd $HOME
 # Install backuppc for 
-sudo -i dpkg -i $HOME/backuppc-xs*.deb
+sudo -i dpkg -i $HOME/*backuppc-xs*.deb
 git clone https://github.com/raoulbhatia/backuppc backuppc
 sudo -i apt install -y debhelper backuppc-xs libtime-parsedate-perl libxml-rss-perl libcgi-pm-perl libarchive-zip-perl
 cd backuppc && git checkout DEBIAN
