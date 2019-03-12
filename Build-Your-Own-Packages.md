@@ -30,7 +30,7 @@ fakeroot dpkg-buildpackage -uc -us
 ```
 
 ## `libbackuppc-xs-perl` Package
-(supersedes backuppc-xs and align with Debian, see http://packages.debian.org/libbackuppc-xs-perl)
+(supersedes backuppc-xs and align with Debian, see [Package libbackuppc-xs-perl](http://packages.debian.org/libbackuppc-xs-perl))
 ```sh
 cd $HOME
 curl --location https://github.com/backuppc/backuppc-xs/releases/download/0.58/BackupPC-XS-0.58.tar.gz > $HOME/libbackuppc-xs-perl_0.58.orig.tar.gz
