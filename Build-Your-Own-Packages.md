@@ -13,7 +13,7 @@ This section outlines the steps to build your own packages to benefit from the f
 ```sh
 # Update APT repositories and install build tools
 sudo -i apt update
-sudo -i apt -y install build-essential fakeroot git sudo
+sudo -i apt -y install build-essential fakeroot git sudo curl
 # Add local backuppc user
 sudo -i addgroup --system backuppc
 sudo -i adduser --system --gecos "BackupPC" --ingroup backuppc \
