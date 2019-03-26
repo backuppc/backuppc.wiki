@@ -13,7 +13,7 @@ This section outlines the steps to build your own packages to benefit from the f
 ```sh
 # Update APT repositories and install build tools
 sudo -i apt update
-sudo -i apt -y install build-essential fakeroot git sudo curl
+sudo -i apt install -y build-essential fakeroot git sudo curl
 # Add local backuppc user
 sudo -i addgroup --system backuppc
 sudo -i adduser --system --gecos "BackupPC" --ingroup backuppc \
@@ -24,7 +24,7 @@ sudo -i adduser --system --gecos "BackupPC" --ingroup backuppc \
 ```sh
 cd $HOME
 git clone https://github.com/raoulbhatia/rsync-bpc rsync-bpc
-sudo -i apt -y install debhelper autoconf zlib1g-dev libpopt-dev libacl1-dev libattr1-dev
+sudo -i apt install -y debhelper autoconf zlib1g-dev libpopt-dev libacl1-dev libattr1-dev
 cd rsync-bpc && git checkout 3.0.9.12-DEBIAN
 fakeroot dpkg-buildpackage -uc -us
 ```
@@ -35,7 +35,7 @@ fakeroot dpkg-buildpackage -uc -us
 cd $HOME
 curl --location https://github.com/backuppc/backuppc-xs/releases/download/0.58/BackupPC-XS-0.58.tar.gz > $HOME/libbackuppc-xs-perl_0.58.orig.tar.gz
 git clone https://github.com/raoulbhatia/libbackuppc-xs-perl libbackuppc-xs-perl
-sudo -i apt -y install debhelper zlib1g-dev
+sudo -i apt install -y debhelper zlib1g-dev
 cd libbackuppc-xs-perl
 fakeroot dpkg-buildpackage -uc -us
 ```
@@ -56,7 +56,7 @@ fakeroot dpkg-buildpackage -uc -us
 ls -al $HOME/*.deb
 
 sudo -i dpkg -i $HOME/*.deb
-sudo -i apt-get -f install
+sudo -i apt install -f
 ```
 
 # Downloads
