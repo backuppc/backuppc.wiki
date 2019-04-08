@@ -62,17 +62,10 @@ sudo -i apt install -f
 # Downloads
 Unofficial, pre-build packages are available. Use at your own risk!
 
-## Ubuntu 18.04 LTS (Bionic Beaver) Testers wanted!
-I'd like to request testers for the following packages
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc_4.3.0-1_amd64.deb (testers wanted!)
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/libbackuppc-xs-perl_0.58-1_amd64.deb (testers wanted!)
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.13_amd64.deb (testers wanted!)
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc-xs_0.58-1_all.deb (testers wanted!)
-
-## Ubuntu 18.04 LTS (Bionic Beaver) Tested
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc_4.2.1_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc-xs_0.57_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.12_amd64.deb
+## Ubuntu 18.04 LTS (Bionic Beaver)
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc_4.3.0-1_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/libbackuppc-xs-perl_0.59-1_amd64.deb
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.13_amd64.deb
 
 ## Ubuntu 17.10
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/backuppc_4.1.5_amd64.deb
