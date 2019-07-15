@@ -9,9 +9,9 @@ The script will use a single password for both your web interface backuppc user 
 ```sh
 #!/bin/bash
 set -e
-bpcver=4.3.0
+bpcver=4.3.1
 bpcxsver=0.59
-rsyncbpcver=3.1.2.0
+rsyncbpcver=3.1.2.1
 
 # Needed only when installing
 apt-get update
