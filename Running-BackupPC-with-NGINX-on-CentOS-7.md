@@ -45,3 +45,55 @@ The Apache server runs as user apache. The NGINX server runs as user nginx. You'
 
     # usermod -a -G apache nginx
     # usermod -a -G backuppc nginx
+
+# Configure NGINX
+
+Add /etc/nginx/conf.d/backuppc.conf with the following contents. Change backuppc.example.com to match your host name.
+
+    # BackupPC server
+    
+    server {
+        # temporary while apache is still running, for testing
+        listen 8080;
+        server_name backuppc.example.com;
+    
+        root /usr/share/BackupPC/html;
+    
+        #location /BackupPC {
+        location = / {
+            fastcgi_pass unix:/run/fcgiwrap/fcgiwrap-nginx.sock;
+            include /etc/nginx/fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME /usr/libexec/BackupPC/BackupPC_Admin;
+            # we need the user so BPC can restrict access to different backups
+            fastcgi_param REMOTE_USER $remote_user;
+        }
+        
+        location /BackupPC/images {
+            # images are in the root directory
+            alias /usr/share/BackupPC/html;
+        }
+    
+        location /favicon.ico {
+            alias /usr/share/BackupPC/html/favicon.ico;
+        }
+    
+        auth_basic "BackupPC";
+        auth_basic_user_file /etc/BackupPC/apache.users;
+    
+    }
+    
+    # redirect short name to full name
+    
+    server {
+        listen 8080;
+        server_name backuppc;
+        return 301 $scheme://backuppc.example.com:8080$request_uri;
+    }
+
+Start NGINX with:
+
+    systemctl start nginx
+
+Enable NGINX to start at boot:
+
+    systemctl enable nginx
