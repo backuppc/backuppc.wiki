@@ -17,7 +17,7 @@ fcgiwrap is used to run the BackupPC_admin CGI program. It needs no configuratio
 
 Edit the resulting files, replacing %i with nginx (the user that will own the unix socket and that the service will run as). 
 
-Some additional edits are needed so that when you enable the service, it automatically installs the needed socket:
+Some additional edits are needed to fcgiwrap@nginx.service so that when you enable the service, it automatically installs the needed socket:
 
     [Unit]
     Description=Simple CGI Server
