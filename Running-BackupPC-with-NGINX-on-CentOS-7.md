@@ -48,7 +48,7 @@ The Apache server runs as user apache. The NGINX server runs as user nginx. You'
 
 # Configure NGINX
 
-Add /etc/nginx/conf.d/backuppc.conf with the following contents. Change backuppc.example.com to match your host name.
+Add /etc/nginx/conf.d/backuppc.conf with the following contents. Change backuppc.example.com to match your host name. Port 8080 is used here to allow you to continue using Apache until you're satisfied that NGINX is working properly. Once you're ready, disable Apache and change the port number to 80. (See the NGINX documentation for how to set up the server to listen on port 443 with SSL. It's pretty straightforward.)
 
     # BackupPC server
     
