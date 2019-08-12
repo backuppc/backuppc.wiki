@@ -8,20 +8,40 @@ NGINX is not available as a package in the CentOS repository. Several 3rd partie
 
 To run the BackupPC CGI script (an ELF binary), you'll need a suitable application server. fcgiwrap works well for this and is available from the EPEL repo. [Instructions for installing the EPEL repository.](https://fedoraproject.org/wiki/EPEL) Install the fcgiwrap package with yum:
 
-`yum install fcgiwrap`
+    # yum install fcgiwrap
 
 fcgiwrap is used to run the BackupPC_admin CGI program. It needs no configuration but it needs to be enabled to start at boot by systemd to run as user nginx. In newer versions of systemd this is done by enabling fcgiwrap's systemd template. However, CentOS 7 uses an older systemd for which the enable command doesn't work well with templates, so we must create non-template unit files from the provided template files.
 
-`cp -p /usr/lib/systemd/system/fcgiwrap@.socket /etc/systemd/system/fcgiwrap@nginx.socket`
-`cp -p /usr/lib/systemd/system/fcgiwrap@.service /etc/systemd/system/fcgiwrap@nginx.service`
+    # cp -p /usr/lib/systemd/system/fcgiwrap@.socket /etc/systemd/system/fcgiwrap@nginx.socket
+    # cp -p /usr/lib/systemd/system/fcgiwrap@.service /etc/systemd/system/fcgiwrap@nginx.service
 
 Edit the resulting files, replacing %i with nginx (the user that will own the unix socket and that the service will run as). 
 
+Some additional edits are needed so that when you enable the service, it automatically installs the needed socket:
 
+    [Unit]
+    Description=Simple CGI Server
+    After=nss-user-lookup.target
+    After=fcgiwrap@nginx.socket
+    Requires=fcgiwrap@nginx.socket
+
+    [Service]
+    EnvironmentFile=/etc/sysconfig/fcgiwrap
+    ExecStart=/usr/sbin/fcgiwrap ${DAEMON_OPTS} -c ${DAEMON_PROCS}
+    User=nginx
+
+    [Install]
+    Also=fcgiwrap@nginx.socket
+    WantedBy = multi-user.target
+
+
+Enable the fcgiwrap service:
+
+    # systemctl enable fcgiwrap@nginx
 
 # Grant permissions
 
 The Apache server runs as user apache. The NGINX server runs as user nginx. You'll need to add nginx to the apache and backuppc groups so that it can access the static files to be shared:
 
-`usermod -a -G apache nginx`
-`usermod -a -G backuppc nginx`
+    # usermod -a -G apache nginx
+    # usermod -a -G backuppc nginx
