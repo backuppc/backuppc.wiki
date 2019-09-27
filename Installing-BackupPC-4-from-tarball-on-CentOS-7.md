@@ -13,9 +13,10 @@ yum --enablerepo=epel-testing -y install BackupPC-XS rsync-bpc
 
 # 3. Install the following requisites for BackupPC version 4.3.1
 ```
-yum -y install bzip2 httpd mod_perl par2cmdline perl-Archive-Zip perl-CGI perl-Compress-Raw-Zlib \
-perl-Data-Dumper perl-Digest-MD5 perl-File-Listing perl-File-RsyncP perl-Net-FTP-AutoReconnect \
-perl-Net-FTP-RetrHandle perl-Time-ParseDate perl-XML-RSS perl-version rrdtool samba-client
+yum -y install bzip2 httpd mod_perl par2cmdline perl-Archive-Zip perl-CGI \
+perl-Compress-Raw-Zlib perl-Data-Dumper perl-Digest-MD5 perl-File-Listing \
+perl-File-RsyncP perl-Net-FTP-AutoReconnect perl-Net-FTP-RetrHandle \
+perl-Time-ParseDate perl-XML-RSS perl-version rrdtool samba-client
 ```
 
 # 4. Lets set up some directories that we are going to use later.
@@ -67,8 +68,9 @@ cd BackupPC-4.3.1
 # 8. Run the configure.pl script
 Pay close attention to the paths in this command.
 ```
-perl configure.pl --batch --cgi-dir /var/www/cgi-bin/backuppc --data-dir /data0/backuppc --hostname backuppc \
---html-dir /var/www/html/backuppc --html-dir-url /backuppc --install-dir /opt/backuppc
+perl configure.pl --batch --cgi-dir /var/www/cgi-bin/backuppc \
+--data-dir /data0/backuppc --hostname backuppc --html-dir /var/www/html/backuppc \
+--html-dir-url /backuppc --install-dir /opt/backuppc
 ```
 Alternatively, you can execute the perl script with no arguments and it will walk you through the install step by step. This is the preferred method if you are upgrading a version 3.X install. (Not supported by this guide)
 ```
