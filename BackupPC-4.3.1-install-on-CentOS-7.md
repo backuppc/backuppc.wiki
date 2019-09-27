@@ -1,4 +1,4 @@
-This is a basic guide on how to install BackupPC version 4.3.0 from tarball (or git) on CentOS 7.6. We use the epel-release repository for several packages. We also temporarily use the epel-testing repository to install BackupPC-XS and rsync-bpc. 
+This is a basic guide on how to install BackupPC version 4.3.1 from tarball (or git) on CentOS 7.6. We use the epel-release repository for several packages. We also temporarily use the epel-testing repository to install BackupPC-XS and rsync-bpc. 
 
 
 # 1. Enable the epel-release repo.
@@ -11,9 +11,11 @@ yum --enablerepo=extras -y install epel-release
 yum --enablerepo=epel-testing -y install BackupPC-XS rsync-bpc
 ```
 
-# 3. Install the following requisites for BackupPC version 4.3.0
+# 3. Install the following requisites for BackupPC version 4.3.1
 ```
-yum -y install bzip2 httpd mod_perl par2cmdline perl-Archive-Zip perl-CGI perl-Compress-Raw-Zlib perl-Data-Dumper perl-Digest-MD5 perl-File-Listing perl-File-RsyncP perl-Net-FTP-AutoReconnect perl-Net-FTP-RetrHandle perl-Time-ParseDate perl-XML-RSS perl-version rrdtool samba-client
+yum -y install bzip2 httpd mod_perl par2cmdline perl-Archive-Zip perl-CGI perl-Compress-Raw-Zlib \
+perl-Data-Dumper perl-Digest-MD5 perl-File-Listing perl-File-RsyncP perl-Net-FTP-AutoReconnect \
+perl-Net-FTP-RetrHandle perl-Time-ParseDate perl-XML-RSS perl-version rrdtool samba-client
 ```
 
 # 4. Lets set up some directories that we are going to use later.
@@ -56,18 +58,21 @@ chown -R backuppc:backuppc /opt/backuppc
 
 # 7. Download the BackupPC tar.gz archive and extract it.
 ```
-wget https://github.com/backuppc/backuppc/releases/download/4.3.0/BackupPC-4.3.0.tar.gz ~/
-tar zxf ~/BackupPC-4.3.0.tar.gz
+cd ~
+wget https://github.com/backuppc/backuppc/releases/download/4.3.1/BackupPC-4.3.1.tar.gz
+tar zxf BackupPC-4.3.1.tar.gz
+cd BackupPC-4.3.1
 ```
 
 # 8. Run the configure.pl script
 Pay close attention to the paths in this command.
 ```
-perl ~/BackupPC-4.3.0/configure.pl --batch --cgi-dir /var/www/cgi-bin/backuppc --data-dir /data0/backuppc --hostname backuppc --html-dir /var/www/html/backuppc --html-dir-url /backuppc --install-dir /opt/backuppc
+perl configure.pl --batch --cgi-dir /var/www/cgi-bin/backuppc --data-dir /data0/backuppc --hostname backuppc \
+--html-dir /var/www/html/backuppc --html-dir-url /backuppc --install-dir /opt/backuppc
 ```
 Alternatively, you can execute the perl script with no arguments and it will walk you through the install step by step. This is the preferred method if you are upgrading a version 3.X install. (Not supported by this guide)
 ```
-perl ~/BackupPC-4.3.0/configure.pl
+perl configure.pl
 ```
 
 # 9. Apache config
@@ -76,7 +81,7 @@ I chose /var/www/html/backuppc as my images directory. You may need to set this 
 
 Now we need to copy the Apache config into the apache conf.d directory.
 ```
-cp ~/BackupPC-4.3.0/httpd/BackupPC.conf /etc/httpd/conf.d/
+cp httpd/BackupPC.conf /etc/httpd/conf.d/
 ```
 Note: This file contains "deny from all" and "allow from 127.0.0.1". This makes it so you can only load the BackupPC web interface from the server its self. You can modify this to your liking. I deleted the line "allow from 127.0.0.1" and changed "deny from all" to "allow from all".
 
@@ -93,7 +98,7 @@ Note: This has the potential to break things if you use Apache for any purpose o
 
 # 10. Install the included systemd script:
 ```
-cp ~/BackupPC-4.3.0/systemd/backuppc.service /etc/systemd/system/
+cp systemd/backuppc.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl start backuppc
 systemctl enable backuppc
@@ -115,11 +120,13 @@ chown backuppc:backuppc /etc/BackupPC/BackupPC.users
 vim /etc/BackupPC/config.pl
 ```
 Check the image directory and image url variables.
+```
 $Conf{CgiImageDir} = '/var/www/html/backuppc';
 $Conf{CgiImageDirURL} = '/backuppc';
+```
 
 Also add backuppc as the administrative user:
-$Conf{CgiAdminUsers}     = 'backuppc';
+`$Conf{CgiAdminUsers}     = 'backuppc';`
 
 
 # 13. Now lets start apache
