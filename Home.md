@@ -10,6 +10,7 @@ Please bear with us! ;)
 ## HOWTOs
 * [[Build your own Packages]]
 * [[Installing BackupPC 4 from tarball or git on Ubuntu]]
+* [[Installing BackupPC 4 from tarball on CentOS 7]]
 * [[How to use BackupPC with setuid on Debian with a setuid LSB executable]]
 * [[How to make Backup using Rsync server on Windows]]
 * [[How to make Backup using Rsync server on MAC/OS]]
