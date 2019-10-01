@@ -1,6 +1,6 @@
 The following page outlines how to install BackupPC 4 from the latest official release tarballs or from git. For instructions on building packages, see [[Build Your Own Packages]].
 
-These instructions are tested on Ubuntu Xenial 16.04 LTS and Ubuntu Bionic 18.04 LTS. The script will likely work on other versions and on most other Debian-derived distributions as well.
+These instructions are tested on Ubuntu Xenial 16.04 LTS, Ubuntu Bionic 18.04 LTS and Debian 10 Buster. The script will likely work on other versions and on most other Debian-derived distributions as well.
 
 Installing BackupPC 4 from the latest git sources is a rather long process at the moment. To make it easy, you can use the following script to install a dedicated BackupPC 4 server. The script is tested on a clean installation, so beware of any conflicting web sites if you are not installing on a dedicated server.
 
