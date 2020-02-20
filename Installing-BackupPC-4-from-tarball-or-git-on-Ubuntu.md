@@ -9,7 +9,7 @@ The script will use a single password for both your web interface backuppc user 
 ```sh
 #!/bin/bash
 set -e
-bpcver=4.3.1
+bpcver=4.3.2
 bpcxsver=0.59
 rsyncbpcver=3.1.2.1
 
