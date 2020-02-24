@@ -1,0 +1,66 @@
+NOTE: I'm new to bash / scripting - please forgive me for any mistakes.
+My environment is Centos 6.8 with BackupPC v4
+
+==Creating the script==
+
+ touch /usr/local/share/notify.sh
+
+Making it executable
+ chmod +x /usr/local/share/notify.sh
+
+Assigning BackupPC as the owner of this script
+ chown backuppc: /usr/local/share/notify.sh
+
+Give the /tmp/ folder r/w access to user backuppc
+
+Paste the following script with #!/bin/bash at the top
+
+ # Grab the status variables
+ xferOK=$1
+ host=$2
+ type=$3
+ client=$4
+ hostIP=$5
+ share=$6
+ XferMethod=$7
+ sshPath=$8
+ cmdType=$9
+ EMAIL=${10}  
+ 
+ # Email text/message
+ EMAILMESSAGE="/tmp/$host-backup-emailmessage.txt"
+ 
+ # Check if backup succeeded or not and set the status
+ if [[ $xferOK == 1 ]]; then
+        STATUS="SUCCESSFUL"
+ else
+        STATUS="FAILED"
+ fi
+ 
+ SUBJECT="$STATUS backup of $host"
+ 
+ # Email text/message
+ echo "The Filesystem backup for $host was $STATUS" > $EMAILMESSAGE
+ echo "" >>$EMAILMESSAGE
+ echo "Type: $type" >>$EMAILMESSAGE
+ echo "Client: $client" >>$EMAILMESSAGE
+ echo "Host: $host" >>$EMAILMESSAGE
+ echo "Host IP: $hostIP" >>$EMAILMESSAGE
+ echo "Share: $share" >>$EMAILMESSAGE
+ echo "XferMethod: $XferMethod" >>$EMAILMESSAGE
+ echo "sshPath: $sshPath" >>$EMAILMESSAGE
+ echo "cmdType: $cmdType" >>$EMAILMESSAGE
+ echo "" >>$EMAILMESSAGE
+ #echo "You can manually log into the server by going to the server here:" >>$EMAILMESSAGE
+ #echo "https://<fqdn>/BackupPC?host=$host" >>$EMAILMESSAGE
+ echo "" >>$EMAILMESSAGE
+ echo "Thank you, from the IT Team" >>$EMAILMESSAGE
+ 
+ # send an email using /bin/mail
+ /bin/mail -s "$SUBJECT" "$EMAIL" < $EMAILMESSAGE
+
+==Enter in the following command in BackupPC==
+
+Put this inside the host config where you have "DumpPostUserCmd"
+
+ /usr/local/share/notify.sh $xferOK $host $type $client $hostIP $share $XferMethod $sshPath $cmdType email@example.com
