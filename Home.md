@@ -16,6 +16,7 @@ Please bear with us! ;)
 * [[How to make Backup using Rsync server on MAC/OS]]
 * [[How to find which backups reference a particular pool file]]
 * [[Running BackupPC with NGINX on CentOS 7]]
+* [[How to setup a Success Failure notification script]]
 
 ## Community
 * [Users mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-users)
