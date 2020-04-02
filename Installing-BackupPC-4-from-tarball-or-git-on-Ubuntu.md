@@ -28,7 +28,7 @@ else
 fi
 echo "$PASSWORD" > /root/password
 chmod 600 /root/password
-mkdir /srv/backuppc
+mkdir -p /srv/backuppc
 ln -s /srv/backuppc/ /var/lib/backuppc
 adduser --system --home /var/lib/backuppc --group --disabled-password --shell /bin/false backuppc
 echo "backuppc:$PASSWORD" | sudo chpasswd backuppc
