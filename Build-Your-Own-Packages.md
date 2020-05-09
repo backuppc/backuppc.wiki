@@ -67,34 +67,13 @@ Unofficial, pre-build packages are available. Use at your own risk!
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/libbackuppc-xs-perl_0.59-1_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.14_amd64.deb
 
-(Obsolete)
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/backuppc_4.3.0-1_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.13_amd64.deb
-
-
-## Ubuntu 17.10
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/backuppc_4.1.5_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/backuppc-xs_0.57_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1710/rsync-bpc_3.0.9.12_amd64.deb
-
-## Ubuntu 16.04 LTS
-Untested. Personally, I run a more recent Ubuntu release ;-)
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc_4.1.5_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/backuppc-xs_0.57_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1604/rsync-bpc_3.0.9.11_amd64.deb
-
-## Debian 10.x Buster (Testing)
+## Debian 10.x Buster
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/backuppc_4.3.0_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/libbackuppc-xs-perl_0.58-1_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/rsync-bpc_3.0.9.12_amd64.deb
 
-## Debian 9.x Stretch (Stable) Testers wanted!
-backuppc_4.3.0 **WIP**
+## Debian 9.x Stretch (OldStable)
+* backuppc_4.3.x n/a
+* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/backuppc_4.2.1_amd64.deb
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/libbackuppc-xs-perl_0.58-1_amd64.deb (replaces/breaks backuppc-xs) (testers wanted!)
 * https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/rsync-bpc_3.0.9.13_amd64.deb (testers wanted!)
-
-
-## Debian 9.x Stretch (Stable)
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/backuppc-xs_0.57_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/backuppc_4.2.1_amd64.deb
-* https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/rsync-bpc_3.0.9.12_amd64.deb
