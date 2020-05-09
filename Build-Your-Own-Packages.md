@@ -63,6 +63,7 @@ sudo -i apt install -f
 Unofficial, pre-build packages are available. Use at your own risk!
 
 ## Ubuntu 18.04 LTS (Bionic Beaver)
+* [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.2_amd64.deb) **CURRENTLY TESTING!**
 * [backuppc_4.3.1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.1_amd64.deb)
 * [libbackuppc-xs-perl_0.59-1_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/libbackuppc-xs-perl_0.59-1_amd64.deb)
 * [rsync-bpc_3.0.9.14_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.14_amd64.deb)
