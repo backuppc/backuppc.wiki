@@ -63,17 +63,26 @@ sudo -i apt install -f
 Unofficial, pre-build packages are available. Use at your own risk!
 
 ## Ubuntu 18.04 LTS (Bionic Beaver)
-* [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.2_amd64.deb) **CURRENTLY TESTING!**
-* [backuppc_4.3.1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.1_amd64.deb)
-* [libbackuppc-xs-perl_0.59-1_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/libbackuppc-xs-perl_0.59-1_amd64.deb)
+* [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.2_amd64.deb)
 * [rsync-bpc_3.0.9.14_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.14_amd64.deb)
 
-## Debian 10.x Buster
+Note: You can download libbackuppc-xs-perl from https://packages.ubuntu.com/libbackuppc-xs-perl
+
+#### Obsolete
+* [backuppc_4.3.1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.1_amd64.deb)
+* [libbackuppc-xs-perl_0.59-1_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/libbackuppc-xs-perl_0.59-1_amd64.deb)
+
+## Debian 10 Buster
+* [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/backuppc_4.3.2_amd64.deb)
+* [rsync-bpc_3.0.9.14_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/rsync-bpc_3.0.9.14_amd64.deb)
+
+Note: You can download libbackuppc-xs-perl from https://packages.debian.org/libbackuppc-xs-perl
+#### Obsolete
 * [backuppc_4.3.0_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/backuppc_4.3.0_amd64.deb)
 * [libbackuppc-xs-perl_0.58-1_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/libbackuppc-xs-perl_0.58-1_amd64.deb)
 * [rsync-bpc_3.0.9.12_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Debian10/rsync-bpc_3.0.9.12_amd64.deb)
 
-## Debian 9.x Stretch (OldStable)
+## Debian 9 Stretch (OldStable)
 * backuppc_4.3.x n/a
 * [backuppc_4.2.1_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/backuppc_4.2.1_amd64.deb)
 * [libbackuppc-xs-perl_0.58-1_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Debian9/libbackuppc-xs-perl_0.58-1_amd64.deb) (replaces/breaks backuppc-xs)
