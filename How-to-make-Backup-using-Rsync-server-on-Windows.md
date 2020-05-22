@@ -17,6 +17,8 @@ I have a version of Deltacopy to support UTF-8 to be download here. www.pk25.com
 
 You can replace this version with the instalation and use to copy you UTF-8 folders on backuppc
 
+Remeber enable rsyncd on you firewall configuration, and check you nmblookup in you backuppc to be able to resolve you windows machine.
+
 The standard configuration will be on backuppc: rysncd
 
 This is a example of rsync running  on windows machine on C:\DeltaCopy\deltacd.conf
