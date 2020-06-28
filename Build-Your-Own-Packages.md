@@ -1,5 +1,5 @@
 The following page outlines how to create BackupPC 4 packages from the latest git sources.
-For instructions on how to do a traditional install, see [[Installing BackupPC 4 from git on Ubuntu Xenial 16.04 LTS]]
+For instructions on how to do a traditional install, see [[Installing BackupPC 4 from tarball or git on Ubuntu]]
 
 # (Ab)Use docker to build your packages
 Please refer to the following Dockerfile to help build your packages: https://gist.github.com/raoulbhatia/00141b74cd4b27f95f14ac31a27090b9
