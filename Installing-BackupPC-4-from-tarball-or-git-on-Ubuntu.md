@@ -10,9 +10,11 @@ The installer is located here:
 [https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer](https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer)
 
 You can run it directly:
+
 `wget -q -O - https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer | sudo bash`
 
 Or save it as a file (required when upgrading or to use git):
+
 `wget https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer`
 `sudo bash backuppc-ubuntu-installer upgrade`
 
