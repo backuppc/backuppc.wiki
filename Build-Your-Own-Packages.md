@@ -25,15 +25,15 @@ sudo -i adduser --system --gecos "BackupPC" --ingroup backuppc \
 cd $HOME
 git clone https://github.com/raoulbhatia/rsync-bpc rsync-bpc
 sudo -i apt install -y debhelper autoconf zlib1g-dev libpopt-dev libacl1-dev libattr1-dev
-cd rsync-bpc && git checkout 3.0.9.14-DEBIAN
+cd rsync-bpc && git checkout 3.0.9.15-DEBIAN
 fakeroot dpkg-buildpackage -uc -us
 ```
 
-## `libbackuppc-xs-perl` Package
+## `libbackuppc-xs-perl` Package **ATTN Currently broken!**
 (supersedes backuppc-xs and align with Debian, see [Package libbackuppc-xs-perl](http://packages.debian.org/libbackuppc-xs-perl))
 ```sh
 cd $HOME
-curl --location https://github.com/backuppc/backuppc-xs/releases/download/0.59/BackupPC-XS-0.59.tar.gz > $HOME/libbackuppc-xs-perl_0.59.orig.tar.gz
+curl --location https://github.com/backuppc/backuppc-xs/releases/download/0.62/BackupPC-XS-0.62.tar.gz > $HOME/libbackuppc-xs-perl_0.62.orig.tar.gz
 git clone https://github.com/raoulbhatia/libbackuppc-xs-perl libbackuppc-xs-perl
 sudo -i apt install -y debhelper zlib1g-dev
 cd libbackuppc-xs-perl
@@ -63,10 +63,16 @@ sudo -i apt install -f
 Unofficial, pre-build packages are available. Use at your own risk!
 
 ## Ubuntu 18.04 LTS (Bionic Beaver)
+### 4.4.x
+* [backuppc_4.4.0_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.4.0_amd64.deb)
+* [rsync-bpc_3.0.9.15_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.15_amd64.deb)
+* [libbackuppc-xs-perl_0.62-1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/libbackuppc-xs-perl_0.62-1_amd64.deb)
+
+### 4.3.x
 * [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.2_amd64.deb)
 * [rsync-bpc_3.0.9.14_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.14_amd64.deb)
 
-Note: You can download libbackuppc-xs-perl from https://packages.ubuntu.com/libbackuppc-xs-perl
+Note: You can download libbackuppc-xs-perl for BackupPC 4.3.x from https://packages.ubuntu.com/libbackuppc-xs-perl
 
 #### Obsolete
 * [backuppc_4.3.1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.1_amd64.deb)
