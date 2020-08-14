@@ -18,6 +18,9 @@ Please bear with us! ;)
 * [[Running BackupPC with NGINX on CentOS 7]]
 * [[How to setup a Success / Failure notification script]]
 
+## Troubleshooting
+* [[Corrupted "backups" file]]
+
 ## Community
 * [Users mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-users)
 * [Developers mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-devel)
