@@ -19,7 +19,7 @@ Please bear with us! ;)
 * [[How to setup a Success / Failure notification script]]
 
 ## Troubleshooting
-* [[Fix a corrupted "backups" file]]
+* [[Fix a corrupted backups file]]
 
 ## Community
 * [Users mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-users)
