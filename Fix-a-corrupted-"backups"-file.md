@@ -1,5 +1,3 @@
-# Fix a corrupted "backups" file
-
 In rare circumstances, your "backups" file in pc/hostName/backups might be corrupted.
 
 # Further reading
