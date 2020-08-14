@@ -2,10 +2,10 @@
 
 In rare circumstances, your `backups` file in `pc/hostName/backups` might be corrupted and/or restarted from backup number `#0`.
 
-The `backups` and `backups.old` file might then show something like shown below.  Your directory will hopefully still contain the old backups organized in sub-directories:
+The `backups` and `backups.old` file might then look something like shown below.  Your `pc/hostName` directory will _hopefully_ still contain the old backups, organized in individual sub-directories:
 
 ```
-# ls -altr pc/hostName/ | tail -n 15
+ls -altr pc/hostName/ | tail -n 15
 drwxr-x--- 1 backuppc backuppc    396 Aug  3 07:26 5503
 -rw-r----- 1 backuppc backuppc   4050 Aug  3 07:37 XferLOG.5503.z
 drwxr-x--- 1 backuppc backuppc    568 Aug 12 00:44 5504
@@ -23,12 +23,12 @@ drwxr-x--- 1 backuppc backuppc   3080 Aug 13 09:43 refCnt
 -rw-r----- 1 backuppc backuppc      0 Aug 13 13:14 LOCK
 ```
 ```
-# cat pc/hostName/backups
+cat pc/hostName/backups
 0       full    1597273203      1597304229      66263   231293732766    904     29562   43      30377251        0       0       0       0       3       35321   4433611 0           1
         rsync   0               4.4.0   139720  0
 ```
 ```
-# cat pc/hostName/backups.old
+cat pc/hostName/backups.old
 0       active  1597273203                                                                                              3                       0               1       rsync   0   4.4.0    58824   0
 ```
 
