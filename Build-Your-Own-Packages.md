@@ -60,7 +60,13 @@ sudo -i apt install -f
 ```
 
 # Downloads
-Unofficial, pre-build packages are available. Use at your own risk!
+Unofficial, pre-build packages are available. Ubuntu 18.04 and 20.04 are in production use on my own servers.  Still, use at your own risk!
+
+## Ubuntu 20.04 LTS (Bionic Beaver)
+### 4.4.x
+* [backuppc_4.4.0_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu2004/backuppc_4.4.0_amd64.deb)
+* [rsync-bpc_3.0.9.15_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu2004/rsync-bpc_3.0.9.15_amd64.deb)
+* [libbackuppc-xs-perl_0.62-1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu2004/libbackuppc-xs-perl_0.62-1_amd64.deb)
 
 ## Ubuntu 18.04 LTS (Bionic Beaver)
 ### 4.4.x
