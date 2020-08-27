@@ -9,6 +9,8 @@ The script will use a single password for both your web interface backuppc user 
 The installer is located here:
 [https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer](https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer)
 
+(Edit): Run the command as root below. A user with sudo privileges causes the installer to stop with this error: chmod: cannot access '/root/password': No such file or directory.
+
 You can run it directly:
 
 `wget -q -O - https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer | sudo bash`
