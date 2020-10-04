@@ -81,6 +81,12 @@ Unofficial, pre-build packages are available. Ubuntu 18.04 and 20.04 are in prod
 Note: You can download libbackuppc-xs-perl for BackupPC 4.3.x from https://packages.ubuntu.com/libbackuppc-xs-perl
 
 ## Debian 10 Buster
+### 4.4.x
+* [backuppc_4.4.0_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/backuppc_4.4.0_amd64.deb)
+* [rsync-bpc_3.0.9.15_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/rsync-bpc_3.0.9.15_amd64.deb)
+* [libbackuppc-xs-perl_0.62-1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/libbackuppc-xs-perl_0.62-1_amd64.deb)
+
+### 4.3.x
 * [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/backuppc_4.3.2_amd64.deb)
 * [rsync-bpc_3.0.9.14_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/rsync-bpc_3.0.9.14_amd64.deb)
 
