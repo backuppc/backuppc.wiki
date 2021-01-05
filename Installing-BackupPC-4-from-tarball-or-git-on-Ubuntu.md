@@ -16,6 +16,7 @@ You can run it directly:
 Or save it as a file (required when upgrading or to use git):
 
 `wget https://gitlab.molnix.com/molnix-open-source/backuppc-ubuntu-installer/-/raw/master/backuppc-ubuntu-installer`
+
 `sudo bash backuppc-ubuntu-installer upgrade`
 
 After installation, you can access BackupPC on http://localhost/BackupPC_Admin (case sensitive) with user backuppc and the password that was given or generated.
