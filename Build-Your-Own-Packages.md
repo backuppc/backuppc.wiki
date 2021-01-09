@@ -60,7 +60,7 @@ sudo -i apt install -f
 ```
 
 # Downloads
-Unofficial, pre-build packages are available. Ubuntu 18.04 and 20.04 are in production use on my own servers.  Still, use at your own risk!
+Unofficial, pre-build packages are available. Ubuntu 20.04 LTS is in production use on my own servers.  Still, use at your own risk!
 
 ## Ubuntu 20.04 LTS (Bionic Beaver)
 ### 4.4.x
@@ -74,20 +74,11 @@ Unofficial, pre-build packages are available. Ubuntu 18.04 and 20.04 are in prod
 * [rsync-bpc_3.0.9.15_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.15_amd64.deb)
 * [libbackuppc-xs-perl_0.62-1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/libbackuppc-xs-perl_0.62-1_amd64.deb)
 
-### 4.3.x
-* [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Ubuntu1804/backuppc_4.3.2_amd64.deb)
-* [rsync-bpc_3.0.9.14_amd64.deb](https://s3-eu-west-1.amazonaws.com/backuppc4/Ubuntu1804/rsync-bpc_3.0.9.14_amd64.deb)
-
-Note: You can download libbackuppc-xs-perl for BackupPC 4.3.x from https://packages.ubuntu.com/libbackuppc-xs-perl
 
 ## Debian 10 Buster
 ### 4.4.x
 * [backuppc_4.4.0_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/backuppc_4.4.0_amd64.deb)
 * [rsync-bpc_3.0.9.15_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/rsync-bpc_3.0.9.15_amd64.deb)
 * [libbackuppc-xs-perl_0.62-1_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/libbackuppc-xs-perl_0.62-1_amd64.deb)
-
-### 4.3.x
-* [backuppc_4.3.2_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/backuppc_4.3.2_amd64.deb)
-* [rsync-bpc_3.0.9.14_amd64.deb](https://backuppc4.s3-eu-west-1.amazonaws.com/Debian10/rsync-bpc_3.0.9.14_amd64.deb)
 
 Note: You can download libbackuppc-xs-perl from https://packages.debian.org/libbackuppc-xs-perl
