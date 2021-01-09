@@ -29,8 +29,8 @@ cd rsync-bpc && git checkout 3.0.9.15-DEBIAN
 fakeroot dpkg-buildpackage -uc -us
 ```
 
-## `libbackuppc-xs-perl` Package **ATTN Currently broken!**
-(supersedes backuppc-xs and align with Debian, see [Package libbackuppc-xs-perl](http://packages.debian.org/libbackuppc-xs-perl))
+## `libbackuppc-xs-perl`
+(aligned with Debian, see [Package libbackuppc-xs-perl](http://packages.debian.org/libbackuppc-xs-perl) with debhelper-compat decreased to allow builds on i.e. Debian 10/Buster and Ubuntu 18.04 LTS)
 ```sh
 cd $HOME
 curl --location https://github.com/backuppc/backuppc-xs/releases/download/0.62/BackupPC-XS-0.62.tar.gz > $HOME/libbackuppc-xs-perl_0.62.orig.tar.gz
