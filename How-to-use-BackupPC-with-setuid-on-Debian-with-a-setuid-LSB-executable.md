@@ -5,6 +5,7 @@ I will provide the files to use a LSB executable
 this is the file on the cgi-bin for 64 bits
 
 root@servidor:/dominios/mydomain.com/cgi-bin/gestion/backuppc#file BackupPC_Admin
+
 BackupPC_Admin: setuid ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, BuildID[sha1]=c445b2810ff96c39584d3a1f4d24a9b2566fe8c8, stripped
 
 -r-sr-x--- 1 backuppc www-data 6128 Mar  9 22:26 BackupPC_Admin
