@@ -15,3 +15,5 @@ The perl admin script is runing on:
 the location is allways /usr/share/backuppc/lib/realindex.cgi
 
 -r-xr-x--- 1 backuppc www-data 3971 Feb  6 09:57 /usr/share/backuppc/lib/realindex.cgi
+
+thw ELF file is here https://www.pk25.com/varios/BackupPC_Admin.7z or you can use yours from the .deb file form debian.
