@@ -20,7 +20,7 @@ Please bear with us! ;)
 
 ## Troubleshooting
 * [[Fix a corrupted backups file]]
-* [[Fix wrong owner/user/permissions of files which were restored with rsyncd on certain glibc versions]]
+* [[Fix wrong owner/user/permissions of files which were restored with rsncd on certain glibc versions]]
 
 ## Community
 * [Users mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-users)
