@@ -6,7 +6,8 @@ Thus you need to use launchd and launchdctl to load your XML described process f
 
 Create a file named rsync.plist on /Library/LaunchDaemon
 
-[[<?xml version="1.0" encoding="UTF-8"?>
+{{{
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
@@ -38,7 +39,8 @@ Create a file named rsync.plist on /Library/LaunchDaemon
                         </dict>
                 </dict>
 </dict>
-</plist>]]
+</plist>
+}}}
 
 
 Remember config the location of rsync.comf and other info on the plink
@@ -47,7 +49,8 @@ Remember config the location of rsync.comf and other info on the plink
 Create the conf file here is a example.
 /usr/local/etc/rsyncd.conf
 
-{{{# rsyncd.conf - Example file, see rsyncd.conf(5)
+{{{
+# rsyncd.conf - Example file, see rsyncd.conf(5)
 #
 #
 
@@ -72,7 +75,8 @@ syslog facility = local5
         list = yes
                 read only = no
         auth users = mking
-        secrets file = /usr/local/etc/rsyncd/mking.secrets}}}
+        secrets file = /usr/local/etc/rsyncd/mking.secrets
+}}}
 
 please make sure that the .secrets file is owned by root with 600 permissions.
 
