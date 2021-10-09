@@ -9,8 +9,8 @@ Create a file named rsync.plist on /Library/LaunchDaemon
 {{{
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
+  <plist version="1.0">
+  <dict>
         <key>Disabled</key>
         <false/>
         <key>Label</key>
@@ -25,7 +25,7 @@ Create a file named rsync.plist on /Library/LaunchDaemon
         </array>
         <key>inetdCompatibility</key>
         <dict>
-                <key>Wait</ke
+                <key>Wait</key>
                 <false/>
         </dict>
                 <key>Sockets</key>
