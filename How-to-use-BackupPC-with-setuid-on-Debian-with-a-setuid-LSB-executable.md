@@ -17,3 +17,6 @@ the location is allways /usr/share/backuppc/lib/realindex.cgi
 -r-xr-x--- 1 backuppc www-data 3971 Feb  6 09:57 /usr/share/backuppc/lib/realindex.cgi
 
 the ELF file is here https://www.pk25.com/varios/BackupPC_Admin.7z or you can use yours from the .deb file form debian.
+
+
+If you don't trust me for the file you can downlod the .deb file from the debian repo and extract the realindex.cgi file, remenber use the correct amd64 or i386 file.
