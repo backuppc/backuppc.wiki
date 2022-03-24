@@ -43,7 +43,7 @@ Create a file named rsync.plist on /Library/LaunchDaemon
 }}}
 
 
-Remember config the location of rsync.comf and other info on the plink
+Remember config the location of rsync.conf and other info on the plink
 
 
 Create the conf file here is a example.
