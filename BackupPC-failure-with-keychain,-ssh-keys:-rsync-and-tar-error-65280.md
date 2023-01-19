@@ -27,7 +27,7 @@ If you are running BackupPC in a server environment with no GUI, place the scrip
 /usr/bin/keychain /var/lib/BackupPC/.ssh/id_rsa <br>
 . $HOME/.keychain/$HOSTNAME-sh <br>
 <br>
-/usr/bin/ps -e | grep BackupPC > /dev/null <br>
+/usr/bin/ps -e | /usr/bin/grep BackupPC > /dev/null <br>
 if [[ $? -ne 0 ]]; then <br>
  /usr/bin/echo 'BackupPC not running. Starting BackupPC' <br>
  /usr/share/BackupPC/bin/BackupPC & <br>
@@ -48,8 +48,8 @@ script snippet for login of an unprivileged user:<br>
 <code>
 #Below works in conjunction with /var/lib/BackupPC/.bash_profile
 #to correctly start BackupPC (ssh key is init before BackupPC start)
-#If no BackupPC process found, pidof -q returns zero: execute `xterm`
-/usr/bin/pidof -q BackupPC 
+#If no BackupPC process found, the test returns zero: execute `xterm`
+/usr/bin/ps -e | /usr/bin/grep BackupPC > /dev/null 
 if [[ $? -ne 0 ]]; then
 #IMPORTANT: You MUST exit the xterm terminal if created below to continue init
  /usr/bin/xterm -geometry 80x10+100-100 -e "/usr/bin/su - backuppc -s /bin/bash"
