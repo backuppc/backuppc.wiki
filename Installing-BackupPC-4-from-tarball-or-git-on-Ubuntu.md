@@ -19,4 +19,4 @@ Or save it as a file (required when upgrading or to use git):
 
 `sudo bash backuppc-ubuntu-installer upgrade`
 
-After installation, you can access BackupPC on http://localhost/BackupPC_Admin (case sensitive) with user backuppc and the password that was given or generated.
+After installation, you can access BackupPC on http://localhost/BackupPC_Admin (case sensitive) with user backuppc and the password that was given or generated. The password is saved in the file /root/password
