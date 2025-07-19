@@ -19,6 +19,9 @@ Please bear with us! ;)
 * [[Running BackupPC with NGINX on CentOS 7]]
 * [[How to setup a Success / Failure notification script]]
 
+## Extensions and Scripts
+* [BackupPC_report](https://github.com/moisseev/BackupPC_report) — custom reporting script for BackupPC
+
 ## Troubleshooting
 * [[Fix a corrupted backups file]]
 * [[Fix wrong owner/user/permissions of files which were restored with rsyncd on certain glibc versions]]
