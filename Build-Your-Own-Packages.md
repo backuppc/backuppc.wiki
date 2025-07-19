@@ -5,7 +5,7 @@ For instructions on how to do a traditional install, see [[Installing BackupPC 4
 Please refer to the following Dockerfile to help build your packages: https://gist.github.com/raoulbhatia/00141b74cd4b27f95f14ac31a27090b9
 
 # Debian / Ubuntu
-Unfortunately, there are currently no pre-build packages available for Debian and it's derivatives like Ubuntu, Mint, etc.
+Packages are available for Debian and it's derivatives like Ubuntu, Mint, etc., for example https://packages.debian.org/stable/backuppc
 
 This section outlines the steps to build your own packages to benefit from the functionality of a package manager.
 
