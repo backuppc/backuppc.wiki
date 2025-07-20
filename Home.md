@@ -21,6 +21,8 @@ Please bear with us! ;)
 
 ## Extensions and Scripts
 * [BackupPC_report](https://github.com/moisseev/BackupPC_report) — custom reporting script for BackupPC
+* [Check pool](https://github.com/guille2306/backuppc_check_pool) — scrubs a configured number of pool directories
+* [Find references to a pool file](https://github.com/backuppc/backuppc/wiki/How-to-find-which-backups-reference-a-particular-pool-file) — find which backups reference a pool file
 
 ## Troubleshooting
 * [[Fix a corrupted backups file]]
