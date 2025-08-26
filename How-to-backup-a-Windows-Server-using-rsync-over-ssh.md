@@ -29,7 +29,8 @@ Run the following PowerShell commands:
 
 ```
 $authorizedKey = Get-Content -Path $env:USERPROFILE\.ssh\id_ecdsa.pub
-New-Item -Force -ItemType Directory -Path $env:USERPROFILE\.ssh Add-Content -Force -Path $env:USERPROFILE\.ssh\authorized_keys -Value "$authorizedKey"
+New-Item -Force -ItemType Directory -Path $env:USERPROFILE\.ssh
+Add-Content -Force -Path $env:USERPROFILE\.ssh\authorized_keys -Value "$authorizedKey"
 ```
 
 # Step 5: Test the Backup Connection
