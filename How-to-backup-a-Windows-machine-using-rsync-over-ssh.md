@@ -1,8 +1,14 @@
-This method of backing up a Windows Server is safer than using an Rsync daemon (`rsyncd`) because it encrypts data transmission and uses SSH keys for authentication instead of cleartext passwords.
+This method of backing up a Windows Server or PC is safer than using an Rsync daemon (`rsyncd`) because it encrypts data transmission and uses SSH keys for authentication instead of cleartext passwords.
 
-# Step 1: Enable SSH in the Server Manager
+# Step 1: Enable SSH
 
-Follow the instructions on this page to enable the native OpenSSH port on Window Server: [Get started with OpenSSH for Windows](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse)
+## If using Windows Server, enable in Server Manager
+
+Follow the instructions on this page to enable the native OpenSSH port on Window Server: [Get started with OpenSSH for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse?tabs=gui&pivots=windows-server-2025)
+
+## If using Windows 10 or 11, enable in the Windows Settings
+
+Follow the instructions on this page to enable the native OpenSSH port on Window Server: [Get started with OpenSSH for Windows 11](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse?tabs=gui&pivots=windows-11)
 
 # Step 2: Create a Backup User
 
