@@ -23,13 +23,13 @@ If the server is in a domain, you can create the user in Active Directory.
 Download the Rsync client compiled for Windows from:
 [https://itefix.net/cwrsync/client/downloads](https://itefix.net/cwrsync/client/downloads)
 
-On the Windows server, extract and copy the Rsync client to:
+On the Windows machine, extract and copy the Rsync client to:
 
 `C:\cwrsync_6.4.0_x64_free`
 
 # Step 4: Configure SSH Key Authentication
 
-Copy the BackupPC SSH public key to the Windows Server.
+Copy the BackupPC SSH public key to the Windows machine.
 
 Refer to Microsoft's guide: [OpenSSH Key Management](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement)
 
@@ -45,11 +45,7 @@ Add-Content -Force -Path $env:USERPROFILE\.ssh\authorized_keys -Value "$authoriz
 
 From the BackupPC server, test SSH access:
 
-`ssh backuppc@windows-server`
-
-If SSH works, test Rsync:
-
-`rsync -avz -e "ssh" backuppc@windows-server:/cygdrive/c/inetpub /tmp/`
+`ssh backuppc@windows-machine`
 
 # Step 6: Configure BackupPC
 
