@@ -1,5 +1,7 @@
 This method of backing up a Windows Server or PC is safer than using an Rsync daemon (`rsyncd`) because it encrypts data transmission and uses SSH keys for authentication instead of cleartext passwords.
 
+> If you want to backup a PC with a **dynamic IP outside of your corporate network** (i.e.: the laptop of a remote worker), you can setup a small [tailscale VPN](https://tailscale.com/) between the BackupPC server and the laptop(s) and use the tailscale DNS name (`laptopworkerAB.tailacbdfef.ts.net`) in the BackupPC config. In that setup, I'd recommend to configure the Windows Firewall to only allow incoming traffic to port `22/tcp` (SSH) from the tailscale interface and configure the [tailscale ACL](https://tailscale.com/kb/1393/access-control) to only allow SSH from the backuppc server.
+
 # Step 1: Enable SSH
 
 ## If using Windows Server, enable in Server Manager
