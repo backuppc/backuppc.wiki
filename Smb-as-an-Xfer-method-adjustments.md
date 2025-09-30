@@ -26,9 +26,9 @@ These do not work:
 
 - `//luser/Downloads`
 - `//luser/Downloads/`
-- `luser/Downloads/*`
 - `//luser/*loads`
 - `//luser/Down*/`
+- `luser/Downloads/*`
 - `l*/Downloads/*`
 
 Notes:
