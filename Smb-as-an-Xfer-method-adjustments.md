@@ -30,7 +30,11 @@ These do not work:
 - `//luser/Down*/`
 - `l*/Downloads/*`
 
-This was tested using smbclient Version 4.22.4-Debian-4.22.4+dfsg-1~deb13u1. Note: smbclient also accepts backslashes instead of forward slashes, but forward slashes are preferable due to easier handling.
+Notes:
+
+- This was tested using smbclient Version 4.22.4-Debian-4.22.4+dfsg-1~deb13u1.
+- smbclient accepts forwards and backslashes, but forward slashes are easier to handle
+- Unlike shell globbing, `*` also consumes directory barriers -> `//foo/*.zip` will also cover `foo/bar/baz/test.zip`
 
 For more information, see [issue 252](https://github.com/backuppc/backuppc/issues/252) or [Samba bug 15229](https://bugzilla.samba.org/show_bug.cgi?id=15229).
 
