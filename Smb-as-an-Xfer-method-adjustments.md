@@ -12,22 +12,22 @@ BackupPC is using smbclient's tar mode with the 'r' flag. Its purpose is to enab
 
 So these work:
 
-- //luser/Downloads/*
-- //luser/Down*
-- //luser/*loads/*
-- //l*/Downloads/*
-- //*/Downloads/*
-- *user/Dowloads/*
-- */Downloads/*
+- `//luser/Downloads/*`
+- `//luser/Down*`
+- `//luser/*loads/*`
+- `//l*/Downloads/*`
+- `//*/Downloads/*`
+- `*user/Dowloads/*`
+- `*/Downloads/*`
 
 These do not work:
 
-- //luser/Downloads
-- //luser/Downloads/
-- luser/Downloads/*
-- //luser/*loads
-- //luser/Down*/
-- l*/Downloads/*
+- `//luser/Downloads`
+- `//luser/Downloads/`
+- `luser/Downloads/*`
+- `//luser/*loads`
+- `//luser/Down*/`
+- `l*/Downloads/*`
 
 This was tested using smbclient Version 4.22.4-Debian-4.22.4+dfsg-1~deb13u1. Note: smbclient also accepts backslashes instead of forward slashes, but forward slashes are preferable due to easier handling.
 
