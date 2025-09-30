@@ -13,6 +13,7 @@ BackupPC is using smbclient's tar mode with the 'r' flag. Its purpose is to enab
 So these work:
 
 - `//luser/Downloads/*`
+- `//luser/Downloads/*.zip`
 - `//luser/Downloads*`
 - `//luser/Down*`
 - `//luser/*loads/*`
