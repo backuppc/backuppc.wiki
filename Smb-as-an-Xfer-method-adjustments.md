@@ -35,7 +35,7 @@ For more information, see [issue 252](https://github.com/backuppc/backuppc/issue
 
 ## Problem 2: Inaccessible paths lead to backup failures
 
-smbclient will traverse paths that are explicitely excluded (which is a separate issue from problem 1). Thus there is no way to properly exclude inaccessbile junction links such as `C:\Users\Default User`, leading to `NT_STATUS_ACCESS_DENIED` errors. After finishing, smbclient exits with >0 and BackupPC will regard this as a b backup failure (despite having dumped all accessible files)
+smbclient will traverse paths that are explicitely excluded (which is a separate issue from problem 1). Thus there is no way to properly exclude inaccessbile junction links such as `C:\Users\Default User`, leading to `NT_STATUS_ACCESS_DENIED` errors. After finishing, smbclient exits with >0 and BackupPC will regard this as a backup failure (despite having dumped all accessible files).
 
 To ensure backups work, change `SmbClientPath` to point to a script (on the BPC machine) with content:
 
