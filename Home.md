@@ -24,7 +24,7 @@ Please bear with us! ;)
 * [Check pool](https://github.com/guille2306/backuppc_check_pool) — scrubs a configured number of pool directories
 * [Find references to a pool file](https://github.com/backuppc/backuppc/wiki/How-to-find-which-backups-reference-a-particular-pool-file) — find which backups reference a pool file
 
-## Troubleshooting
+## Troubleshooting and Workarounds
 * [[Fix a corrupted backups file]]
 * [[Fix wrong owner/user/permissions of files which were restored with rsyncd on certain glibc versions]]
 * [[Tar as an Xfer method adjustments]]
