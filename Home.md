@@ -27,7 +27,7 @@ Please bear with us! ;)
 ## Troubleshooting
 * [[Fix a corrupted backups file]]
 * [[Fix wrong owner/user/permissions of files which were restored with rsyncd on certain glibc versions]]
-* [[Tar as an Xfer method - switch adjustment]]
+* [[Tar as an Xfer method adjustments]]
 * [[BackupPC failure with keychain, ssh keys: rsync and tar error 65280]]
 
 ## Community
