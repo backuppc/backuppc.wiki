@@ -1,6 +1,6 @@
 # BackupPC 4.4
 
-Backing up using the smb method is tricky, as smbclient has a coupple of quirks.
+Backing up using the smb method is tricky, as smbclient has a couple of quirks.
 
 ## Problem 1: 'r' flag
  
@@ -13,6 +13,7 @@ BackupPC is using smbclient's tar mode with the 'r' flag. Its purpose is to enab
 So these work:
 
 - `//luser/Downloads/*`
+- `//luser/Downloads*`
 - `//luser/Down*`
 - `//luser/*loads/*`
 - `//l*/Downloads/*`
