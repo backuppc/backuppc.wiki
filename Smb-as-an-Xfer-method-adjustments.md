@@ -6,9 +6,9 @@ Backing up using the smb method is tricky, as smbclient has a couple of quirks.
  
 BackupPC is using smbclient's tar mode with the 'r' flag. Its purpose is to enable wildcards (`*`) in includes/excludes. Samba however has deprecated the flag, and it is very buggy. To make includes/excludes work, they need to meet these conditions:
 
-- The exclude needs to start with `//`, unless it *starts* with a wildcard
-- The exclude must not end with a trailing slash
-- The exclude must not end with a directory - except when the directory name *ends* with a wildcard!
+- Must start with `//` or a wildcard
+- Must not end with a trailing slash
+- Must not end with a directory - except when the directory name *ends* with a wildcard!
 
 So these work:
 
