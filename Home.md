@@ -13,7 +13,7 @@ Please bear with us! ;)
 * [[Installing BackupPC 4 from tarball on CentOS 7]]
 * [[How to use BackupPC with setuid on Debian with a setuid LSB executable]]
 * [[How to make Backup using Rsync server on Windows]]
-* [[How to backup a Windows Server using rsync over ssh]]
+* [[How to backup a Windows Server using rsync over ssh using ssh keys for authentication]]
 * [[How to make Backup using Rsync server on MAC/OS]]
 * [[How to find which backups reference a particular pool file]]
 * [[Running BackupPC with NGINX on CentOS 7]]
@@ -27,7 +27,7 @@ Please bear with us! ;)
 ## Troubleshooting and Workarounds
 * [[Fix a corrupted backups file]]
 * [[Fix wrong owner/user/permissions of files which were restored with rsyncd on certain glibc versions]]
-* [[Tar as an Xfer method adjustments]]
+* [[Tar as an Xfer method adjustments including BusyBox tar]]
 * [[Smb as an Xfer method adjustments]]
 * [[BackupPC failure with keychain, ssh keys: rsync and tar error 65280]]
 

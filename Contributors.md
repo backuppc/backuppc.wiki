@@ -17,6 +17,14 @@ Please add Your info in alphabetical order.
 * Availability: Almost everyday, but time is limited.
 
 ***
+### Ged Haywood
+* Nick: GWHAYWOOD
+* Mail: backup@jubileegroup.co.uk
+* Skills: Business systems, Instrumentation, Mail systems, Networking, Linux.  BackupPC maintainer as of June 2025.
+* Languages: Bash, C, C++, Perl; English
+* Availability: Until my demise - not long now.
+
+***
 ### Johan Ehnberg
 * Nick: jehnberg
 * Mail: johan@molnix.com
