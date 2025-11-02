@@ -10,7 +10,7 @@ BusyBox tar, as used on many small or embedded devices, does not know about `--t
 Set `TarClientPath` to a script (on the client machine) containing
 ```
 #!/bin/sh
-/bin/tar $*
+/bin/tar "$@"
 echo "Total bytes written: 1000000 (10MiB, 10MiB/s)" >&2
 ```
 
