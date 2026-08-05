@@ -1,0 +1,516 @@
+This should be self-explanatory, please let me know if anything isn't clear.
+    == GWH ==
+
+```perl
+#!/usr/bin/perl
+
+# Script to investigate missing pool files to track down sources of log messages such as
+# 2024-03-04 07:51:47  admin : BackupPC_refCountUpdate: missing pool file 7e97cd4f463f36c175828ca691aed1bd count 1
+#
+# Originally: 2025.02.07: Shell script from BackupPC-users Digest, Vol 223, Issue 2
+# See https://sourceforge.net/p/backuppc/mailman/message/58712645/
+# Previous work by numerous others gratefully acknowledged.
+#
+# 2026.08.03: Converted to Perl and somewhat embellished.  ==GWH==
+
+use version; our $VERSION = version->declare("v0.1.0");
+use strict;
+use DateTime;
+use File::Slurp;
+use Getopt::Std;
+$Getopt::Std::STANDARD_HELP_VERSION = 1;	# Strongly recommended, so we do it.
+
+my $DEBUG = 1;	# Verbosity, range -1 to 9, a command line option may adjust it.
+
+sub HELP_MESSAGE
+{
+    print( " For usage information try running:\n  $0 -h\n" );
+    print( " For further information try running:\n  \$ perldoc $0\n" );
+}
+
+sub VERSION_MESSAGE
+{
+    print( "$0 version $VERSION by G.W. Haywood, August 2026.\n" );
+}
+
+
+######################################################################
+# Configuration:
+# Grab stuff directly from BackupPC ...
+use lib "/usr/local/BackupPC/lib";
+use BackupPC::Lib;
+use BackupPC::View;
+die("BackupPC::Lib->new failed\n") if ( !(my $bpc = BackupPC::Lib->new) );
+my $TOP_DIR	= $bpc->TopDir();
+my $BIN_DIR	= $bpc->BinDir();
+my $LOG_DIR	= $bpc->LogDir();
+my %Conf	= $bpc->Conf();
+#----------------------------------------------------------------------
+# ... or alternatively hard-code it, for example.
+#my $TOP_DIR	= '/var/lib/backuppc';
+#my $BIN_DIR	= '/usr/local/BackupPC/bin';
+#my $LOG_DIR	= '/var/log/BackupPC';
+######################################################################
+
+$| = 1;		# Autoflush
+
+my $PC_DIR	= $TOP_DIR . '/pc/';
+my $dt		= DateTime->now;
+my $date_time	= $dt->ymd . '_' . $dt->hms;
+my $LOG_FILE	= "$LOG_DIR/interesting_pool_files_$date_time.log";
+my $QUIT_EARLY	= 0;
+
+my $user = $Conf{BackupPCUser} || 'undefined';
+
+# Process any options:
+my %opts;
+if ( !getopts("hFLQ:T:UV:", \%opts) || $opts{'h'} || ($opts{'Q'} && $opts{'Q'} < 1) || $opts{'T'} !~ /[0-9a-fA-F]{32}/ || $opts{'V'} < -1 || $opts{'V'} > 9 || @ARGV > 0 )
+{
+    print( "usage: $0 [--help | -h | [-F] [-L] [-Qq] [-Tt] [-U] [-Vv]]\n" );
+    print( "    -F   - To find backups, use the filesystem instead of BackupPC data.\n" );
+    print( "    -L   - Write output to logfile ($LOG_DIR/interesting_pool_files_$date_time.log).\n" );
+    print( "    -Q q - Quit after q operations.  You should make q a positive integer, less than 2^31.\n" );
+    print( "    -T t - Test using the given digest (t is the digest, exactly 32 hex characters).\n" );
+    print( "    -U   - Don't insist on running as the BackupPC user ($user).\n" );
+    print( "    -V v - Set Verbosity, v is an integer from -1 to 9.  -1 prints errors only (to STDERR).\n" );
+    exit( 1 );
+}
+if( $opts{'Q'} ) { $QUIT_EARLY = $opts{'Q'}; }
+if ( defined $opts{'V'} ) { $DEBUG = $opts{'V'}; }
+if( $opts{'L'} && $DEBUG > 1 )
+{
+    printf( "Search for interesting pool files started.\nLogs will be written to [%s]\n", $LOG_FILE );
+}
+
+# Check we're the BackupPC user - give the -U flag if you wish to run this script as any other user, but check permissions!
+if ( !$opts{'U'} && $> != (my $uid = (getpwnam($user))[2]) )
+{
+    print( STDERR "Wrong user: my userid is $>, instead of $uid ($user); exiting now.\n" );
+    exit 1;
+}
+
+my @interesting_file_digests = ();
+my $test_digest = '';
+if( $opts{'T'} )
+{
+    $test_digest = lc( $opts{'T'} );
+    push( @interesting_file_digests, $test_digest );
+}
+
+if( $DEBUG > 1 )
+{
+    printf( "Search for interesting pool files started.\nLogs will be written to [%s]\n", $test_digest );
+}
+
+
+# Read log file (default, unless 'T' option given):
+my @digest_file_lines = ();
+if( ! $opts{'T'} )
+{
+    @digest_file_lines = read_file( "$LOG_DIR/LOG" );
+    if( $DEBUG > 2 )
+    {
+	printf( "Reading from $LOG_DIR/LOG; file contains %d elements\n", scalar(@digest_file_lines) );
+    }
+}
+
+# Populate an array of interesting MD5 digests:
+my $line = 0;
+foreach (@digest_file_lines)
+{
+    my $flag = '';
+    if( m/missing pool.*([0-9a-f]{32})/ || m/instead of ([0-9a-f]{32})/ )
+    {
+	push( @interesting_file_digests, $1 );
+	my $templine = $_;
+	chomp $templine;
+	$flag = " [$templine]\n************ Adding $1 to hash of digests ***************";
+    }
+    if( $DEBUG > 5 or ($DEBUG>4 && $flag) )
+    {
+	printf( "ARRAY LINE %d:%s\n", ++$line, $flag );
+    }
+}
+
+if( $DEBUG > 0 )
+{
+    if( $opts{'T'} )
+    {
+	printf( "Testing with md5sum digest from command line = %s\n", $test_digest );
+    }
+    else
+    {
+	printf( "Read md5sum digest filenames from $LOG_DIR/LOG; hash of digests contains %d lines.\n", scalar(@interesting_file_digests) );
+    }
+}
+
+my $view = undef;
+my @hosts = ();
+my $total_backup_directories_searched = 0;
+my $digests_found = 0;
+my $occurrences = 0;
+my $count = 0;
+
+# Loop through the interesting file digests.
+my $digest_count = 0;
+my $host_count = 0;
+my $result_count = 0;
+foreach ( sort @interesting_file_digests )
+{
+    my $interesting_digest = $_;
+    if( $QUIT_EARLY && (++$digest_count >= $QUIT_EARLY) ) { printf( STDERR "Terminated at line %s, digest_count=%d.\n", __LINE__, $digest_count ); exit 0; }
+
+    if( $DEBUG > 1 ) { print " digest found: $_\n"; }
+
+    my $pool_prefix = substr( $_, 0, 2 );
+    my $even_prefix = $pool_prefix;
+
+    if( $DEBUG > 2 ) { printf( '        Initial value of $even_prefix: [%s]'."\n", $even_prefix ); }
+
+    # BackupPC file segments and pool subdirectories are given even hexadecimal numbers.
+    # Even (as opposed to odd) meaning the least significant bit of the number is zero.
+    # The numbers are two hexadecimal digits, so there can be up to 128 of them.  Pool
+    # subdirectories are just two-digit numbers; RefCount file names are more complex.
+    $even_prefix = sprintf( "%2x", hex("0x$pool_prefix") & hex("0xFE") );
+
+    if( $DEBUG > 2 ) { printf( '          Post-processed $pool_prefix: [%s]'."\n", $even_prefix ); }
+    if( $DEBUG > 2 ) { printf( "     Looking for poolCnt files matching [.*/$even_prefix]\n" ); }
+
+    # Loop through all the hosts mentioned in the backup directory.
+    @hosts = read_dir( $PC_DIR );
+    foreach my $host ( sort @hosts )
+    {
+	if( $QUIT_EARLY && (++$host_count >= $QUIT_EARLY) ) { printf( STDERR "Terminated at line %s, host_count=%d.\n", __LINE__, $host_count ); exit 0; }
+	my $host_dir = $PC_DIR . $host . '/';
+	if( $DEBUG > 1 ) { printf( "                Looking in host dir [$host_dir]\n" ); }
+	my @numbered_backup_dirs = ();
+	my @content_of_backup_dir = ();
+	my %hash_of_numbered_backup_dirs = ();			# Sorry if this is a mite confusing, it's just for sorting.  We'll get rid of it shortly, at =+=+= below.
+	# Create an array containing just the names of directories which are made up of digits only.
+	if( ! $opts{'F'} )
+	{
+	    # By default, ask BackupPC what it thinks are the backup directories. [*]
+	    my @Backups = $bpc->BackupInfoRead($host);
+	    $view = BackupPC::View->new($bpc, $host, \@Backups);
+	    for( my $i = 0 ; $i < @Backups ; $i++ )
+	    {
+		$total_backup_directories_searched++;
+		push( @content_of_backup_dir, $Backups[$i]{'num'} );
+	    }
+	}
+	else
+	{
+	    # If the 'F' command-line option was given, use the filesystem to find the numeric backup directories.
+	    @content_of_backup_dir = read_dir( $host_dir );
+	}
+
+	foreach my $backup_dir ( @content_of_backup_dir )
+	{
+	    if( $DEBUG > 4 ) { printf( "                 host [%s]: testing backup directory [%s]\n", $host, $backup_dir ); }
+	    if( $backup_dir=~/^\d+$/ && -d ($host_dir.$backup_dir) )
+	    {
+		if( ! defined $view ) { $total_backup_directories_searched++; }
+		if( $DEBUG > 3 ) { printf( "                 host [%s]: adding directory [%s] to backup directory list\n", $host, $backup_dir ); }
+		my $backup_key = sprintf( "%07d", $backup_dir );
+		$hash_of_numbered_backup_dirs{$backup_key} = $backup_dir;
+	    }
+	    else
+	    {
+		if( $DEBUG > 3 ) { printf( "                 host directory [%s] does not contain a directory called [%s]\n", $host, $backup_dir ); }
+	    }
+	}
+	foreach my $backup_key ( sort keys %hash_of_numbered_backup_dirs )
+	{
+	    if( $DEBUG > 4 ) { printf( "                pushing backup key [%s] => value [%s] to \@numbered_backup_dirs\n", $backup_key, $hash_of_numbered_backup_dirs{$backup_key} ); }
+	    push( @numbered_backup_dirs, $hash_of_numbered_backup_dirs{$backup_key} );
+	}
+	undef %hash_of_numbered_backup_dirs;		# =+=+= there, told you. :)
+
+	my $backup_count = scalar( @numbered_backup_dirs );
+	# Loop for each backup directory, newest first...
+	foreach my $backup_number ( reverse sort @numbered_backup_dirs )
+	{
+	    $backup_count--;
+	    my $timestamp = (stat($host_dir.$backup_number ))[9];
+	    if( $DEBUG > 5 ) { printf( "                        Testing [$backup_number]\n" ); }
+	    my $refcnt_dir = $host_dir . $backup_number . '/refCnt';
+	    if( ! -d $refcnt_dir )
+	    {
+		printf( STDERR "**** ERROR **** Failed to read [$refcnt_dir] - no such directory.\n" );
+		next;
+	    }
+	    if( $DEBUG > 4 ) { printf( "                        Reading directory [$refcnt_dir]\n" ); }
+
+	    # Grab a directory listing of the .../pc/host/BBB/refCnt/ directory.
+	    # This directory contains files with names like poolCnt.N.XX, where
+	    # N is 0 for uncompressed pool files, 1 for compressed pool files.
+	    #
+	    # BBB (a subdirectory) is an integer, a backup number for this host.
+	    #
+	    my @paths = read_dir( $refcnt_dir, err_mode=>'carp' );
+	    my $path_count = scalar( @paths );
+	    foreach my $path ( sort @paths )
+	    {
+		$path_count--;
+		my $last_two_characters_of_refCnt_file = substr( $path, -2, 2 );
+		my $refcnt_filepath = $refcnt_dir . '/' . $path;
+		if( $even_prefix eq $last_two_characters_of_refCnt_file )
+		{
+#		    if( $DEBUG > 2 ) { printf( "%5d %8d                          Looking for [%s] in path [%s]\r", $backup_count+1, $path_count+1, $interesting_digest, $refcnt_filepath ); }
+		    if( $DEBUG > 2 ) { printf( "%5d %8d                          Looking for [%s] in path [%s]\n", $backup_count+1, $path_count+1, $interesting_digest, $refcnt_filepath ); }
+		}
+		else
+		{
+#		    if( $DEBUG > 5 ) { printf( "%5d %8d                          Skipping path:  [%s]\r", $backup_count+1, $path_count+1, $refcnt_filepath ); }
+		    if( $DEBUG > 5 ) { printf( "%5d %8d                          Skipping path:  [$refcnt_filepath]\n", $backup_count+1, $path_count+1 ); }
+		    next;
+		}
+		# Create a command to list the per-digest pool counts.
+		my $pcp_command = "$BIN_DIR/BackupPC_poolCntPrint $refcnt_filepath 2>&1";
+		if( $DEBUG > 4 ) { printf( "                                Command to execute: [$pcp_command]\n" ); }
+		my $pool_cnt_string = qx[ $pcp_command ];
+		my $string_length = length( $pool_cnt_string );
+		if( $DEBUG > 5 ) { printf( "\nCOMMAND RETURNED string of length %d.\n", $string_length ); }
+		my @pool_cnt_array = split( /\n/, $pool_cnt_string );
+		my $linecount = scalar( @pool_cnt_array );
+		if( $DEBUG > 5 ) { printf( "\nCOMMAND RETURNED %d lines.\n", $linecount ); }
+		if( $DEBUG > 6 ) { print( "------------>>>>>>> result = @pool_cnt_array\n================================================\n" ); }
+		if( $DEBUG > 6 ) { print shift( @pool_cnt_array ), "\n"; }	# The first line is junk we don't really want.
+
+		# Search this backup directory (using 'BackupPC_ls') for each digest of interest if it's listed in the 'poolCnt' file. 
+		foreach my $element ( sort @pool_cnt_array )
+		{
+		    my $command_arg =  substr( $element, 4, 32 );
+		    if( ! $command_arg ) { next; }
+		    if( $command_arg ne $interesting_digest )
+		    {
+			if( $DEBUG > 5 ) { print "[$command_arg] is not equal to [$interesting_digest], continuing...\n"; }
+			next;
+		    }
+		    $digests_found++;
+		    # Search each share in the backup.
+		    foreach my $share ( sort $view->shareList($backup_number) )
+		    {
+			if( $DEBUG > 1 ) { printf( "Looking in host [%s] backup [%d] share [%s] timestamp [%s]\n", $host, $backup_number, $share, scalar localtime($timestamp) ); }
+			my $ls_command = "$BIN_DIR/BackupPC_ls -R -h $host -n $backup_number -s $share" . ' / ' . ' 2>&1' ;
+			if( $DEBUG > 3 ) { printf( ">>>>>>>>>>>>>>>>>>>> EXECUTING: [%s] <<<<<<<<<<<<<<<<<<<<\n", $ls_command ); }
+			my @results = qx[ $ls_command ];
+			if( $DEBUG > 4 ) { printf( "\nBackupPC_ls returned %d lines.\n", scalar(@results) ); }
+			foreach my $result_line ( @results )
+			{
+			    if( $QUIT_EARLY && (++$result_count >= $QUIT_EARLY) ) { printf( STDERR "Terminated at line %s, result_count=%d.\n", __LINE__, $result_count ); exit 0; }
+			    if( $result_line =~ m/$interesting_digest/ )
+			    {
+				$result_line =~ m|  /(\S*)|;
+				my $filename = $1;
+				if( $DEBUG > -1 )
+				{
+				    printf( "Found [%s] in host [%s] backup number [%d] share [%s] file [%s]\n",
+					    $interesting_digest, $host, $backup_number, $share, $filename );
+				}
+				$occurrences++;
+				if( $DEBUG > 2 )
+				{
+				    if( $DEBUG > 3 ) { printf( "%s", $result_line ); }
+				    $result_line =~ s/ \(($interesting_digest)\)//;
+				    my $digest=$1;
+				    chomp $result_line;
+				    printf( "%s [%s]\n\n", $interesting_digest, $result_line );
+				}
+			    }
+			    elsif( $DEBUG > 7 )
+			    {
+				printf( "[%s] not found in [%s], continuing...\n", $interesting_digest, $result_line );
+			    }
+			}
+		    } # End of share loop.
+		} # End of backup directory loop.
+	    }
+	} # End of per-backup-directory loop
+    } # End of hosts loop.    
+} # End of interesting digests loop.
+
+if( $DEBUG > 0 )
+{
+    printf( "Finished searching %d hosts, %d backup_directories for %d digests, found %d occurrences in %d backups.\n",
+	    scalar(@hosts), $total_backup_directories_searched, scalar(@interesting_file_digests), $occurrences, $digests_found
+    );
+}
+
+=pod
+
+=head1 NAME
+
+investigate_pool_files - Perl script to search for information about
+interesting BackupPC pool files.
+
+=head1 VERSION
+
+version 5.20260803
+
+=head1 SYNOPSIS
+
+ # su - backuppc
+ $ ./investigate_pool_files [options]
+
+For extended usage information try
+
+ $ investigate_pool_files -h
+
+=head1 DESCRIPTION
+
+This script pinponts the backups (host name, backup number, share)
+that gave rise to pool files with interesting MD5sums.  In this usage
+'interesting' means that (1) the files are listed on the command line,
+or (2) they are missing from the pool according the the BackupPC LOG,
+or (3) they have contents whose md5sums differ from their filenames.
+
+By default the script reads the configuration of the existing BackupPC
+installation to find the latest LOG file, extracts the MD5 digests of
+interest from the LOG using a very simple regex [1], and then uses the
+BackupPC configuration to find and search the BackupPC 'pool', 'cpool'
+and 'pc' directories for occurrences of those digests.  Alternatively
+a single digest can be given with the 'T' command line option in which
+case the LOG is not searched.  At the time of writing there is no
+command line option to read the digests from a file.
+
+=head1 OUTPUT
+
+Errors are printed to STDERR, unaffected by the verbosity option.
+
+By default (option -V 1) the output sent to STDOUT is
+
+=over 2
+
+=item * a line identifying the source of the LOG file
+
+=item * for each match found, a line which includes
+
+=over 3
+
+=item * the md5sum,
+
+=item * the host name,
+
+=item * the backup number,
+
+=item * the share name and
+
+=item * the filename
+
+=back
+
+=item * finally a summary line containing the numbers of hosts, backup
+directories and digests searched, plus the numbers of occurrences of
+the digests found and the number of backups in which they were found.
+
+=back
+
+The script writes nothing to any part of the filesystem unless you
+(for example by redirecting output to a file) tell your shell to do
+that.
+
+=head2 Output verbosity:
+
+The command line 'V' option (default 1) can be adjusted up to a
+maximum of 9 for greater verbosity in the output.
+
+This script may take a while to run; until you become familiar with
+it, increasing $DEBUG to 2 or 3 may give you more confidence that it
+is actually doing something.
+
+=head1 REQUIREMENTS:
+
+=over
+
+=item * BackupPC - You could just about use this script on a machine
+which does not have BackupPC installed, but it would need some work.
+Essentially in addition to (obviously) having the BackupPC pool on the
+machine, you would need the BackupPC/bin and BackupPC/lib directories
+somewhere on the system so that they are available to the user running
+the script as well as having a BackupPC configuration directory most
+likely in /etc.  The files can be copied or extracted from archives,
+there is no need to run the BackupPC 'install' utility, but make sure
+that you are copying runnable files, not files taken for example from
+a master cloned from Github, which before running the install utility
+will have in the code instead of actual paths in the filesystem text
+like __INSTALLDIR__ (executables etc.) and __TOPDIR__ (the pool tree).
+Installation replaces these text markers by the user's preferences.
+
+=item * File::Slurp - many systems will have this module already.  You
+can get it from your distro or CPAN if you don't already have it.  To
+get this or pretty much any other module from CPAN just run
+
+ sudo perl -MCPAN -e 'install File::Slurp'
+
+=item * Getopt::Std - few systems will not already have this.
+
+=item * DateTime.pm - ditto, although if you do not wish to install
+this module you could edit a few lines in the script to avoid the need
+for it - you would then lose a little functionality.
+
+=back
+
+=head1 Caveats:
+
+You may need to adjust this line in the script:
+
+=over 2
+
+=item use lib "/usr/local/BackupPC/lib";
+
+=back
+
+to suit your system.  This is "__INSTALLDIR__/lib" in the
+documentation as supplied by BackupPC upstream.  If you installed
+BackupPC from a distro package you may need to find out where they put
+everything.  
+
+One alternative to editing the script would be to add a symlink in
+/usr/local/ pointing to the BackupPC/ directory that contains the
+BackupPC/lib directory (there are others).  And of course there are
+other alternatives.
+
+At the time of writing there is no command line option to override the
+'use lib' argument.
+
+=head1 The BackupPC pool file naming convention:
+
+A pool file name is always 32 hexadecimal digits.  Whether or not the
+file is compressed, the name is the MD5sum of the file's uncompressed
+content.  Apart from being constrained to 32 hexadecimal digits, pool
+file names are effectively random numbers.  But they're very I<big>
+random numbers, so although BackupPC does have some tricks to handle
+name collisions (different files having the same MD5sum) they have
+probably never been put to the test in actual use.
+
+There may be many millions of pool files.  Searching directories that
+contain large numbers of files can be very inefficient, and for that
+reason the BackupPC pool files are stored in a tree.  There are two
+levels of subdirectories in the tree, with 128 subdirectories at each
+level. Here's how that's arranged:
+
+To choose the directory in which a pool file is stored, BackupPC takes
+the first two pairs of hexadecimal digits of the name and rounds them
+both down to even hex numbers.  Thus at each level there are up to 128
+subdirectories named 00, 02, 04, ... fc, fe.  A file for example named
+03cfabc1213639fca5a4b6391fca5a4b is stored in subdirectory .../02/ce/
+(not in directory 03/cf/ - neither /03 nor /03/cf/ exist).
+
+A poolCnt.N.XX file contains reference counts for the pool files that
+have names starting with XX and XX+1 (the first I<two> hexadecimal
+digits of a pool file name, again rounded down to an even number).
+
+Note that the poolCnt files are created as needed, so there may only
+be a few poolCnt.N.XX files in the BBB/refCnt directory for any
+particular backup - not necessarily a` file for every XX from 00 to fe.
+It depends on how many files were backed up in that backup run.
+
+HTH
+
+GWH
+
+=cut
+
+# EOF: investigate_missing_pool_files
+```
