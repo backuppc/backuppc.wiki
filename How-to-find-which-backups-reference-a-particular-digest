@@ -13,8 +13,9 @@ This should be self-explanatory, please let me know if anything isn't clear.
 #
 # 2026.08.03: Converted to Perl and somewhat embellished.  ==GWH==
 # 2026.08.06: Updated the docs; removed an accidental garbage message.
+# 2026.08.06: Updated the docs; fixed an opts{T} stupidity.
 
-use version; our $VERSION = version->declare("v0.1.1");
+use version; our $VERSION = version->declare("v0.1.3");
 use strict;
 use DateTime;
 use File::Slurp;
@@ -65,7 +66,7 @@ my $user = $Conf{BackupPCUser} || 'undefined';
 
 # Process any options:
 my %opts;
-if ( !getopts("hFLQ:T:UV:", \%opts) || $opts{'h'} || ($opts{'Q'} && $opts{'Q'} < 1) || $opts{'T'} !~ /[0-9a-fA-F]{32}/ || $opts{'V'} < -1 || $opts{'V'} > 9 || @ARGV > 0 )
+if ( !getopts("hFLQ:T:UV:", \%opts) || $opts{'h'} || ($opts{'Q'} && $opts{'Q'} < 1) || ($opts{'T'} && $opts{'T'} !~ /[0-9a-fA-F]{32}/) || $opts{'V'} < -1 || $opts{'V'} > 9 || @ARGV > 0 )
 {
     print( "usage: $0 [--help | -h | [-F] [-L] [-Qq] [-Tt] [-U] [-Vv]]\n" );
     print( "    -F   - To find backups, use the filesystem instead of BackupPC data.\n" );
@@ -498,9 +499,12 @@ have names starting with XX and XX+1 (the first I<two> hexadecimal
 digits of a pool file name, again rounded down to an even number).
 
 Note that the poolCnt files are created as needed, so there may only
-be a few poolCnt.N.XX files in the BBB/refCnt directory for any
+be a few poolCnt.N.XX files in the BBB/refCnt [*] directory for any
 particular backup - not necessarily a` file for every XX from 00 to fe.
 It depends on how many files were backed up in that backup run.
+
+[*] 'BBB' here is the name of the subdirectory of the host directory
+that contains backup number BBB for the host.  BBB is just an integer.
 
 HTH
 
