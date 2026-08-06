@@ -4,7 +4,7 @@ This should be self-explanatory, please let me know if anything isn't clear.
 ```perl
 #!/usr/bin/perl
 
-# Script to investigate missing pool files to track down sources of log messages such as
+# Script to investigate pool files to track down sources of log messages such as
 # 2024-03-04 07:51:47  admin : BackupPC_refCountUpdate: missing pool file 7e97cd4f463f36c175828ca691aed1bd count 1
 #
 # Originally: 2025.02.07: Shell script from BackupPC-users Digest, Vol 223, Issue 2
@@ -12,8 +12,9 @@ This should be self-explanatory, please let me know if anything isn't clear.
 # Previous work by numerous others gratefully acknowledged.
 #
 # 2026.08.03: Converted to Perl and somewhat embellished.  ==GWH==
+# 2026.08.06: Updated the docs; removed an accidental garbage message.
 
-use version; our $VERSION = version->declare("v0.1.0");
+use version; our $VERSION = version->declare("v0.1.1");
 use strict;
 use DateTime;
 use File::Slurp;
@@ -96,12 +97,6 @@ if( $opts{'T'} )
     $test_digest = lc( $opts{'T'} );
     push( @interesting_file_digests, $test_digest );
 }
-
-if( $DEBUG > 1 )
-{
-    printf( "Search for interesting pool files started.\nLogs will be written to [%s]\n", $test_digest );
-}
-
 
 # Read log file (default, unless 'T' option given):
 my @digest_file_lines = ();
@@ -362,8 +357,9 @@ For extended usage information try
 This script pinponts the backups (host name, backup number, share)
 that gave rise to pool files with interesting MD5sums.  In this usage
 'interesting' means that (1) the files are listed on the command line,
-or (2) they are missing from the pool according the the BackupPC LOG,
-or (3) they have contents whose md5sums differ from their filenames.
+or (2) they are missing from the pool according to the BackupPC LOG,
+or (3) according to the BackupPC LOG they have contents whose md5sums
+differ from their filenames.
 
 By default the script reads the configuration of the existing BackupPC
 installation to find the latest LOG file, extracts the MD5 digests of
@@ -512,5 +508,5 @@ GWH
 
 =cut
 
-# EOF: investigate_missing_pool_files
+# EOF: investigate_pool_files
 ```
