@@ -14,8 +14,9 @@ This should be self-explanatory, please let me know if anything isn't clear.
 # 2026.08.03: Converted to Perl and somewhat embellished.  ==GWH==
 # 2026.08.06: Updated the docs; removed an accidental garbage message.
 # 2026.08.06: Updated the docs; fixed an opts{T} stupidity.
+# 2026.08.08: Added option 'R'; fixed a couple more stupidities; doc tweaks.
 
-use version; our $VERSION = version->declare("v0.1.3");
+use version; our $VERSION = version->declare("v0.1.4");
 use strict;
 use DateTime;
 use File::Slurp;
@@ -38,6 +39,8 @@ sub VERSION_MESSAGE
 
 ######################################################################
 # Configuration:
+# Maximum size of a hosts list file, hopefully to combat accidents.
+my $host_list_max_bytes = 100000;
 # Grab stuff directly from BackupPC ...
 use lib "/usr/local/BackupPC/lib";
 use BackupPC::Lib;
@@ -66,15 +69,32 @@ my $user = $Conf{BackupPCUser} || 'undefined';
 
 # Process any options:
 my %opts;
-if ( !getopts("hFLQ:T:UV:", \%opts) || $opts{'h'} || ($opts{'Q'} && $opts{'Q'} < 1) || ($opts{'T'} && $opts{'T'} !~ /[0-9a-fA-F]{32}/) || $opts{'V'} < -1 || $opts{'V'} > 9 || @ARGV > 0 )
+if ( !getopts("hFLQ:R:T:UV:", \%opts) || $opts{'h'} || ($opts{'Q'} && $opts{'Q'} < 1) ||
+
+     (
+      $opts{'R'} &&
+      (
+       (!(-T $opts{'R'})) ||
+       (!(-R $opts{'R'})) ||
+       ($host_list_max_bytes<=(-s $opts{'R'}))
+      )
+     )
+
+					||
+					($opts{'T'} && $opts{'T'} !~ /[0-9a-fA-F]{32}/) ||
+					$opts{'V'} < -1 || $opts{'V'} > 9 || @ARGV > 0 )
 {
-    print( "usage: $0 [--help | -h | [-F] [-L] [-Qq] [-Tt] [-U] [-Vv]]\n" );
+    my $pointer =  ( $host_list_max_bytes <= (-s $opts{'R'}) ) ? '    <<<<======== Note.' : '';
+#   printf("\n\n  Digest filename=[%s]  \$host_list_max_bytes=[%d], file size = %d\n\n", $opts{'R'}, $host_list_max_bytes, (-s $opts{'R'}) );
+    print( "usage: $0 [--help | -h | [-F] [-L] [-Qq] [-Rr -Tt] [-U] [-Vv]]\n" );
     print( "    -F   - To find backups, use the filesystem instead of BackupPC data.\n" );
-    print( "    -L   - Write output to logfile ($LOG_DIR/interesting_pool_files_$date_time.log).\n" );
+    printf("    -L   - Write output to logfile ($LOG_FILE).  (Not yet implemented.)\n", $LOG_FILE );
     print( "    -Q q - Quit after q operations.  You should make q a positive integer, less than 2^31.\n" );
+    printf("    -R r - Read digests from plain text file r, ASCII or UTF-8 encoded, smaller than %d bytes.%s\n", $host_list_max_bytes, $pointer );
     print( "    -T t - Test using the given digest (t is the digest, exactly 32 hex characters).\n" );
     print( "    -U   - Don't insist on running as the BackupPC user ($user).\n" );
     print( "    -V v - Set Verbosity, v is an integer from -1 to 9.  -1 prints errors only (to STDERR).\n" );
+    print( "           Options R and T may be used together.\n" );
     exit( 1 );
 }
 if( $opts{'Q'} ) { $QUIT_EARLY = $opts{'Q'}; }
@@ -87,11 +107,37 @@ if( $opts{'L'} && $DEBUG > 1 )
 # Check we're the BackupPC user - give the -U flag if you wish to run this script as any other user, but check permissions!
 if ( !$opts{'U'} && $> != (my $uid = (getpwnam($user))[2]) )
 {
-    print( STDERR "Wrong user: my userid is $>, instead of $uid ($user); exiting now.\n" );
+    print( STDERR "Wrong user: my userid is $>, instead of $uid ($user); exiting.\n" );
     exit 1;
 }
 
 my @interesting_file_digests = ();
+# Optional list of digests from a file.
+if( $opts{'R'} )
+{
+    my @digest_file_lines = read_file( $opts{'R'} );
+    foreach( @digest_file_lines )
+    {
+	if( m/^#/ ) { next; }
+	if( m/^([0-9a-fA-F]{32})[ \t]?/ )
+	{
+	    push( @interesting_file_digests, lc($1) );
+	}
+	else
+	{
+	    chomp;
+	    printf( STDERR "Invalid content [%s] in digests file [%s] - exiting.\n", $_, $opts{'R'} );
+	    exit 1;
+	}
+    }
+    if( ! scalar(@interesting_file_digests) )
+    {
+	printf( STDERR "No digests found in digests file [%s] - exiting.\n", $opts{'R'} );
+	exit 1;
+    }
+}
+
+# Optional digest from the command line.
 my $test_digest = '';
 if( $opts{'T'} )
 {
@@ -99,9 +145,9 @@ if( $opts{'T'} )
     push( @interesting_file_digests, $test_digest );
 }
 
-# Read log file (default, unless 'T' option given):
+# Read log file (default, unless 'T' or 'R' option given):
 my @digest_file_lines = ();
-if( ! $opts{'T'} )
+if( ! $opts{'T'} && ! $opts{'R'} )
 {
     @digest_file_lines = read_file( "$LOG_DIR/LOG" );
     if( $DEBUG > 2 )
@@ -128,15 +174,23 @@ foreach (@digest_file_lines)
     }
 }
 
+my $digest_count = 0;
 if( $DEBUG > 0 )
 {
     if( $opts{'T'} )
     {
 	printf( "Testing with md5sum digest from command line = %s\n", $test_digest );
     }
+    elsif( $opts{'R'} )
+    {
+	printf( "Testing with md5sum digests from file = %s\n", $opts{'R'} );
+    }
     else
     {
-	printf( "Read md5sum digest filenames from $LOG_DIR/LOG; hash of digests contains %d lines.\n", scalar(@interesting_file_digests) );
+	$digest_count = scalar(@interesting_file_digests);
+	printf( "Read md5sum digest filenames from %s/LOG; ", $LOG_DIR );
+	if( ! $digest_count ) { print( "no digests found, exiting.\n" ); exit 0; }
+	printf( "list of digests contains %d lines.\n", $digest_count );
     }
 }
 
@@ -148,15 +202,15 @@ my $occurrences = 0;
 my $count = 0;
 
 # Loop through the interesting file digests.
-my $digest_count = 0;
 my $host_count = 0;
 my $result_count = 0;
+$digest_count = 0;
 foreach ( sort @interesting_file_digests )
 {
     my $interesting_digest = $_;
     if( $QUIT_EARLY && (++$digest_count >= $QUIT_EARLY) ) { printf( STDERR "Terminated at line %s, digest_count=%d.\n", __LINE__, $digest_count ); exit 0; }
 
-    if( $DEBUG > 1 ) { print " digest found: $_\n"; }
+    if( $DEBUG > 1 ) { printf( " digest found: [%s]\n", $_ ); }
 
     my $pool_prefix = substr( $_, 0, 2 );
     my $even_prefix = $pool_prefix;
@@ -167,10 +221,10 @@ foreach ( sort @interesting_file_digests )
     # Even (as opposed to odd) meaning the least significant bit of the number is zero.
     # The numbers are two hexadecimal digits, so there can be up to 128 of them.  Pool
     # subdirectories are just two-digit numbers; RefCount file names are more complex.
-    $even_prefix = sprintf( "%2x", hex("0x$pool_prefix") & hex("0xFE") );
+    $even_prefix = sprintf( "%02x", hex("0x$pool_prefix") & hex("0xFE") );
 
     if( $DEBUG > 2 ) { printf( '          Post-processed $pool_prefix: [%s]'."\n", $even_prefix ); }
-    if( $DEBUG > 2 ) { printf( "     Looking for poolCnt files matching [.*/$even_prefix]\n" ); }
+    if( $DEBUG > 2 ) { printf( "     Looking for poolCnt files matching [.../refCnt/poolCnt.(0|1).$even_prefix]\n" ); }
 
     # Loop through all the hosts mentioned in the backup directory.
     @hosts = read_dir( $PC_DIR );
@@ -205,14 +259,14 @@ foreach ( sort @interesting_file_digests )
 	    if( $DEBUG > 4 ) { printf( "                 host [%s]: testing backup directory [%s]\n", $host, $backup_dir ); }
 	    if( $backup_dir=~/^\d+$/ && -d ($host_dir.$backup_dir) )
 	    {
-		if( ! defined $view ) { $total_backup_directories_searched++; }
-		if( $DEBUG > 3 ) { printf( "                 host [%s]: adding directory [%s] to backup directory list\n", $host, $backup_dir ); }
+		if( ! defined $view ) { $total_backup_directories_searched++; }		# FIXME:  == GWH ==
 		my $backup_key = sprintf( "%07d", $backup_dir );
+		if( $DEBUG > 4 ) { printf( "                 host [%s]: adding key [%s] => value [%s] to backup directory list\n", $host, $backup_key, $backup_dir ); }
 		$hash_of_numbered_backup_dirs{$backup_key} = $backup_dir;
 	    }
 	    else
 	    {
-		if( $DEBUG > 3 ) { printf( "                 host directory [%s] does not contain a directory called [%s]\n", $host, $backup_dir ); }
+		if( $DEBUG > 2 ) { printf( "                 host directory [%s] does not contain a directory called [%s]\n", $host, $backup_dir ); }
 	    }
 	}
 	foreach my $backup_key ( sort keys %hash_of_numbered_backup_dirs )
@@ -224,7 +278,7 @@ foreach ( sort @interesting_file_digests )
 
 	my $backup_count = scalar( @numbered_backup_dirs );
 	# Loop for each backup directory, newest first...
-	foreach my $backup_number ( reverse sort @numbered_backup_dirs )
+	foreach my $backup_number ( reverse @numbered_backup_dirs )
 	{
 	    $backup_count--;
 	    my $timestamp = (stat($host_dir.$backup_number ))[9];
@@ -358,18 +412,24 @@ For extended usage information try
 This script pinponts the backups (host name, backup number, share)
 that gave rise to pool files with interesting MD5sums.  In this usage
 'interesting' means that (1) the files are listed on the command line,
-or (2) they are missing from the pool according to the BackupPC LOG,
-or (3) according to the BackupPC LOG they have contents whose md5sums
+or (2) they are listed in a file which is given on the command line [*]
+or (3) they are missing from the pool according to the BackupPC LOG,
+or (4) according to the BackupPC LOG they have contents whose md5sums
 differ from their filenames.
+
+[*] The file size is arbirarily limited to 100kB, easily changed.
 
 By default the script reads the configuration of the existing BackupPC
 installation to find the latest LOG file, extracts the MD5 digests of
 interest from the LOG using a very simple regex [1], and then uses the
 BackupPC configuration to find and search the BackupPC 'pool', 'cpool'
-and 'pc' directories for occurrences of those digests.  Alternatively
-a single digest can be given with the 'T' command line option in which
-case the LOG is not searched.  At the time of writing there is no
-command line option to read the digests from a file.
+and 'pc' directories for occurrences of those digests.  Alternatively,
+a single digest can be given with the 'T' command line option and/or
+the digests may be read from a file with the 'R' command line option;
+each line of the file must contain either a comment (identified by '#'
+in column 1) or one digest, optionally followed by a space or tab and
+arbitrary comment text.  If either option T or R (or both) is used
+then the LOG is not searched.
 
 =head1 OUTPUT
 
@@ -499,11 +559,11 @@ have names starting with XX and XX+1 (the first I<two> hexadecimal
 digits of a pool file name, again rounded down to an even number).
 
 Note that the poolCnt files are created as needed, so there may only
-be a few poolCnt.N.XX files in the BBB/refCnt [*] directory for any
+be a few poolCnt.N.XX files in the BBB/refCnt [**] directory for any
 particular backup - not necessarily a` file for every XX from 00 to fe.
 It depends on how many files were backed up in that backup run.
 
-[*] 'BBB' here is the name of the subdirectory of the host directory
+[**] 'BBB' here is the name of the subdirectory of the host directory
 that contains backup number BBB for the host.  BBB is just an integer.
 
 HTH
