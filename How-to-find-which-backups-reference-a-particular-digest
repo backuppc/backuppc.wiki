@@ -15,10 +15,12 @@ This should be self-explanatory, please let me know if anything isn't clear.
 # 2026.08.06: Updated the docs; removed an accidental garbage message.
 # 2026.08.06: Updated the docs; fixed an opts{T} stupidity.
 # 2026.08.08: Added option 'R'; fixed a couple more stupidities; doc tweaks.
+# 2026.08.09: Added options 'H', 'N', 'O'.
 
-use version; our $VERSION = version->declare("v0.1.4");
+use version; our $VERSION = version->declare("v0.1.5");
 use strict;
 use DateTime;
+use DateTime::Duration;
 use File::Slurp;
 use Getopt::Std;
 $Getopt::Std::STANDARD_HELP_VERSION = 1;	# Strongly recommended, so we do it.
@@ -39,8 +41,6 @@ sub VERSION_MESSAGE
 
 ######################################################################
 # Configuration:
-# Maximum size of a hosts list file, hopefully to combat accidents.
-my $host_list_max_bytes = 100000;
 # Grab stuff directly from BackupPC ...
 use lib "/usr/local/BackupPC/lib";
 use BackupPC::Lib;
@@ -55,46 +55,71 @@ my %Conf	= $bpc->Conf();
 #my $TOP_DIR	= '/var/lib/backuppc';
 #my $BIN_DIR	= '/usr/local/BackupPC/bin';
 #my $LOG_DIR	= '/var/log/BackupPC';
-######################################################################
+
 
 $| = 1;		# Autoflush
 
 my $PC_DIR	= $TOP_DIR . '/pc/';
-my $dt		= DateTime->now;
-my $date_time	= $dt->ymd . '_' . $dt->hms;
+my $now		= DateTime->now;
+my $one_day	= DateTime::Duration->new( days=>1 );
+my $tomorrow	= $now + $one_day;    
+my $date_time	= $now->ymd . '_' . $now->hms;
 my $LOG_FILE	= "$LOG_DIR/interesting_pool_files_$date_time.log";
 my $QUIT_EARLY	= 0;
+# Maximum size of a hosts list file, hopefully to combat accidents.
+use constant HOST_LIST_MAX_BYTES => 100_000;
+# Earliest acceptable date for filter options 'N' and 'O'.
+use constant BIG_BANG		 => 2000_00_00;
+######################################################################
 
 my $user = $Conf{BackupPCUser} || 'undefined';
 
 # Process any options:
+
 my %opts;
-if ( !getopts("hFLQ:R:T:UV:", \%opts) || $opts{'h'} || ($opts{'Q'} && $opts{'Q'} < 1) ||
-
-     (
-      $opts{'R'} &&
-      (
-       (!(-T $opts{'R'})) ||
-       (!(-R $opts{'R'})) ||
-       ($host_list_max_bytes<=(-s $opts{'R'}))
-      )
-     )
-
-					||
-					($opts{'T'} && $opts{'T'} !~ /[0-9a-fA-F]{32}/) ||
-					$opts{'V'} < -1 || $opts{'V'} > 9 || @ARGV > 0 )
+sub silly_date
 {
-    my $pointer =  ( $host_list_max_bytes <= (-s $opts{'R'}) ) ? '    <<<<======== Note.' : '';
-#   printf("\n\n  Digest filename=[%s]  \$host_list_max_bytes=[%d], file size = %d\n\n", $opts{'R'}, $host_list_max_bytes, (-s $opts{'R'}) );
-    print( "usage: $0 [--help | -h | [-F] [-L] [-Qq] [-Rr -Tt] [-U] [-Vv]]\n" );
+    return
+	( $opts{'N'} && ($opts{'N'} < BIG_BANG||$opts{'N'}!~/\d{8}/) )	||
+	( $opts{'N'} && ($opts{'N'} cmp $tomorrow->ymd(''))>0 )		||
+	( $opts{'O'} && ($opts{'O'} < BIG_BANG||$opts{'O'}!~/\d{8}/) )	||
+	( $opts{'O'} && ($opts{'O'} cmp $tomorrow->ymd(''))>0 )		||
+	( $opts{'N'} && $opts{'O'} && ($opts{'N'} > $opts{'O'}) ) ;
+}
+
+sub file_too_big
+{
+    return( HOST_LIST_MAX_BYTES<=(-s $opts{'R'}) ? '    <<<<======== Note.' : '' );
+}
+
+
+if ( !getopts("hFH:LN:O:Q:R:T:UV:", \%opts)						||	# Parse the command-line opptions
+     $opts{'h'}										||	# Help
+     ( defined $opts{'H'} && ! $opts{'H'} )						||	# Host filter by regex
+     silly_date()									||	# Newer, Older date filters
+     ($opts{'Q'} && $opts{'Q'} < 1)							||	# Quit early for testing
+     ($opts{'R'} && ((!(-T $opts{'R'})) || (!(-R $opts{'R'})) || file_too_big()))	||	# Read digests from file
+     ($opts{'T'} && $opts{'T'} !~ /[0-9a-fA-F]{32}/)					||	# Take digest from command line
+     $opts{'V'} < -1 || $opts{'V'} > 9 || @ARGV > 0 )						# Verbosity
+{
+    my $silly_date = silly_date() ? '    <<<<======== Note.' : '';
+    my $daft_regex =  (defined $opts{'H'} && (s/$opts{'H'}/'/g,(! $opts{'H'}))) ? '    <<<<======== Note.' : '';
+# printf("\n\n  opts{'H'} is %s; opts{'H'}=[%s]\n\n", defined $opts{'H'}?'defined':'undef', $opts{'H'} );
+# printf("\n\n  Digest filename=[%s]  HOST_LIST_MAX_BYTES=[%d], file size = %d\n\n", $opts{'R'}, HOST_LIST_MAX_BYTES, (-s $opts{'R'}) );
+# printf("\n\n  opts{N}=[%s] tomorrow=[%s] \n\n", $opts{'N'}, $tomorrow->ymd('') );
+# printf("\n\n  opts{O}=[%s] tomorrow=[%s] \n\n", $opts{'O'}, $tomorrow->ymd('') );
+    print( "usage: $0 [--help | -h | [-F] [-L] [-Hh] [-Nn] [-Oo] [-Qq] [-Rr] [-Tt] [-U] [-Vv]]\n" );
     print( "    -F   - To find backups, use the filesystem instead of BackupPC data.\n" );
+    printf("    -H h - Scan only hosts matching the regex h.%s\n", $daft_regex );
     printf("    -L   - Write output to logfile ($LOG_FILE).  (Not yet implemented.)\n", $LOG_FILE );
+    printf("    -N n - Scan only backups newer than this date.  Today's date is for example: %d.%s\n", $now->ymd(''), $silly_date );
+    printf("    -O o - Scan only backups older than this date.  Dates>Y2K, <=tomorrow; newer <= older.%s\n", $silly_date );
     print( "    -Q q - Quit after q operations.  You should make q a positive integer, less than 2^31.\n" );
-    printf("    -R r - Read digests from plain text file r, ASCII or UTF-8 encoded, smaller than %d bytes.%s\n", $host_list_max_bytes, $pointer );
-    print( "    -T t - Test using the given digest (t is the digest, exactly 32 hex characters).\n" );
+    printf("    -R r - Read digests from plain text file r, ASCII or UTF-8 encoded, smaller than %d bytes.%s\n", HOST_LIST_MAX_BYTES, file_too_big() );
+    print( "    -T t - Take a digest from the command line (the digest t, must be exactly 32 hex characters).\n" );
     print( "    -U   - Don't insist on running as the BackupPC user ($user).\n" );
     print( "    -V v - Set Verbosity, v is an integer from -1 to 9.  -1 prints errors only (to STDERR).\n" );
-    print( "           Options R and T may be used together.\n" );
+    print( "           Options N and O may be used together, as may options R and T.\n" );
     exit( 1 );
 }
 if( $opts{'Q'} ) { $QUIT_EARLY = $opts{'Q'}; }
@@ -230,6 +255,12 @@ foreach ( sort @interesting_file_digests )
     @hosts = read_dir( $PC_DIR );
     foreach my $host ( sort @hosts )
     {
+	my $host_regex = qr/$opts{'H'}/n;
+	if( $host !~ $host_regex )
+	{
+	    if( $DEBUG > 4 ) { printf( "                skipping host [%s] because name does not match regex [%s]\n", $host, $opts{'H'} ); }
+	    next;
+	}
 	if( $QUIT_EARLY && (++$host_count >= $QUIT_EARLY) ) { printf( STDERR "Terminated at line %s, host_count=%d.\n", __LINE__, $host_count ); exit 0; }
 	my $host_dir = $PC_DIR . $host . '/';
 	if( $DEBUG > 1 ) { printf( "                Looking in host dir [$host_dir]\n" ); }
@@ -239,7 +270,7 @@ foreach ( sort @interesting_file_digests )
 	# Create an array containing just the names of directories which are made up of digits only.
 	if( ! $opts{'F'} )
 	{
-	    # By default, ask BackupPC what it thinks are the backup directories. [*]
+	    # By default, ask BackupPC what it thinks are the backup directories.
 	    my @Backups = $bpc->BackupInfoRead($host);
 	    $view = BackupPC::View->new($bpc, $host, \@Backups);
 	    for( my $i = 0 ; $i < @Backups ; $i++ )
@@ -269,10 +300,26 @@ foreach ( sort @interesting_file_digests )
 		if( $DEBUG > 2 ) { printf( "                 host directory [%s] does not contain a directory called [%s]\n", $host, $backup_dir ); }
 	    }
 	}
+	# my $epoch = DateTime->new(year=>1970,month=>1,day=>1,hour=>0,minute=>0,second=>0,nanosecond=>0,time_zone=>'UTC',);
 	foreach my $backup_key ( sort keys %hash_of_numbered_backup_dirs )
 	{
-	    if( $DEBUG > 4 ) { printf( "                pushing backup key [%s] => value [%s] to \@numbered_backup_dirs\n", $backup_key, $hash_of_numbered_backup_dirs{$backup_key} ); }
-	    push( @numbered_backup_dirs, $hash_of_numbered_backup_dirs{$backup_key} );
+	    # Check timestamp on the backup directory is in range before pushing onto the array of backups to be checked.
+	    my $timestamp = (stat($host_dir.$hash_of_numbered_backup_dirs{$backup_key} ))[9];
+	    my $mtime = DateTime->from_epoch( epoch => $timestamp );
+	    my $backup_value = $hash_of_numbered_backup_dirs{$backup_key};
+	    if( $DEBUG > 4 ) { printf( "                     backup key[%s]=>value[%s] timestamp=[%d] mtime=[%s] ymd[%s] host[%s]\n", $backup_key, $backup_value, $timestamp, $mtime, $mtime->ymd(''), $host ); }
+	    if( $opts{N} && $mtime->ymd('') < $opts{N} )
+	    {
+		if( $DEBUG > 4 ) { printf( "                         skipping [$backup_key] because [%s] < [%s]\n", $mtime->ymd(''), $opts{N} ); }
+		next;
+	    }
+	    if( $opts{O} && $mtime->ymd('') > $opts{O} )
+	    {
+		if( $DEBUG > 4 ) { printf( "                         skipping [$backup_key] because [%s] > [%s]\n", $mtime->ymd(''), $opts{O} ); }
+		next;
+	    }
+	    if( $DEBUG > 4 ) { printf( "                pushing backup key [%s] => value [%s] to \@numbered_backup_dirs host [%s]\n", $backup_key, $backup_value, $host ); }
+	    push( @numbered_backup_dirs, $backup_value );
 	}
 	undef %hash_of_numbered_backup_dirs;		# =+=+= there, told you. :)
 
@@ -396,7 +443,7 @@ interesting BackupPC pool files.
 
 =head1 VERSION
 
-version 5.20260803
+version 5.20260809
 
 =head1 SYNOPSIS
 
@@ -412,24 +459,45 @@ For extended usage information try
 This script pinponts the backups (host name, backup number, share)
 that gave rise to pool files with interesting MD5sums.  In this usage
 'interesting' means that (1) the files are listed on the command line,
-or (2) they are listed in a file which is given on the command line [*]
-or (3) they are missing from the pool according to the BackupPC LOG,
-or (4) according to the BackupPC LOG they have contents whose md5sums
-differ from their filenames.
+or (2) they are listed in a file which is given on the command line
+[*] or (3) they are missing from the pool according to the BackupPC
+LOG, or (4) according to the BackupPC LOG they have contents whose
+md5sums differ from their filenames.
 
 [*] The file size is arbirarily limited to 100kB, easily changed.
 
 By default the script reads the configuration of the existing BackupPC
 installation to find the latest LOG file, extracts the MD5 digests of
-interest from the LOG using a very simple regex [1], and then uses the
-BackupPC configuration to find and search the BackupPC 'pool', 'cpool'
-and 'pc' directories for occurrences of those digests.  Alternatively,
-a single digest can be given with the 'T' command line option and/or
-the digests may be read from a file with the 'R' command line option;
-each line of the file must contain either a comment (identified by '#'
-in column 1) or one digest, optionally followed by a space or tab and
-arbitrary comment text.  If either option T or R (or both) is used
-then the LOG is not searched.
+interest from the LOG using two very simple regexes [**], then uses
+the BackupPC configuration to find and search the BackupPC 'pool',
+'cpool' and 'pc' directories for occurrences of those digests.
+Alternatively, a single digest can be given with the 'T' command line
+option and/or the digests may be read from a file with the 'R' command
+line option; each line of the file must contain either a comment
+(identified by '#' in column 1) or one digest, optionally followed by
+a space or tab and arbitrary comment text.  If either option T or R
+(or both) is used then the LOG is not searched.
+
+[**] m/missing pool.*([0-9a-f]{32})/ || m/instead of ([0-9a-f]{32})/
+
+=head1 FILTERING
+
+The backups to be searched may be filtered by timestamp using the 'N'
+and/or 'O' options, both of which take an 8-digit date argument in the
+form YYYYMMDD.  Hostname may be filtered using the 'H' option which
+takes a regex as its argument.  The regex should be protected by
+single quotes if it uses characters which may be interpreted by the
+shell.  It is not anchored, anchor it for example using the character
+caret '^' at the beginning.  'N' means that in order to be searched,
+the timestamp of the directory must be newer than the given argument.
+'O' means it must be older.  If both are given, 'N' must either be an
+earlier date than 'O', or the same date.  The given dates are taken to
+refer to the second after midnight for 'N' and the second before
+midnight for 'O'; thus a backup with a timestamp of the same date as
+the given option is included in the search.  The sanity tests on all
+these arguments are rudimentary.  If you allow something other than
+BackupPC to alter the timestamps on backup directories you have only
+yourself to blame.
 
 =head1 OUTPUT
 
@@ -500,11 +568,9 @@ get this or pretty much any other module from CPAN just run
 
  sudo perl -MCPAN -e 'install File::Slurp'
 
-=item * Getopt::Std - few systems will not already have this.
+=item * DateTime.pm - ditto
 
-=item * DateTime.pm - ditto, although if you do not wish to install
-this module you could edit a few lines in the script to avoid the need
-for it - you would then lose a little functionality.
+=item * Getopt::Std - ditto (most distros have this package).
 
 =back
 
@@ -558,12 +624,12 @@ A poolCnt.N.XX file contains reference counts for the pool files that
 have names starting with XX and XX+1 (the first I<two> hexadecimal
 digits of a pool file name, again rounded down to an even number).
 
-Note that the poolCnt files are created as needed, so there may only
-be a few poolCnt.N.XX files in the BBB/refCnt [**] directory for any
-particular backup - not necessarily a` file for every XX from 00 to fe.
-It depends on how many files were backed up in that backup run.
+Note: poolCnt files are created as needed, so for a given backup there
+may only be a few poolCnt.N.XX files in the BBB/refCnt directory
+[***].  There won't necessarily a` file for every XX from 00 to fe, it
+depends on how many files were backed up in that backup run.
 
-[**] 'BBB' here is the name of the subdirectory of the host directory
+[***] 'BBB' here is the name of the subdirectory of the host directory
 that contains backup number BBB for the host.  BBB is just an integer.
 
 HTH
