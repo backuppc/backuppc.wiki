@@ -24,6 +24,7 @@ Please bear with us! ;)
 * [Check pool](https://github.com/guille2306/backuppc_check_pool) — scrubs a configured number of pool directories
 * [Find references to a pool file](https://github.com/backuppc/backuppc/wiki/How-to-find-which-backups-reference-a-particular-pool-file) — find which backups reference a pool file
 * [Find references to an MD5 digest](https://github.com/backuppc/backuppc/wiki/How-to-find-which-backups-reference-a-particular-digest) — find which backups reference a digest
+* [BackupPC_find_file](https://github.com/wfahren/BackupPC_find_file) — CLI tool to search for files across host backups using regex and BackupPC_ls
 
 ## Troubleshooting and Workarounds
 * [[Fix a corrupted backups file]]
