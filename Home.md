@@ -35,5 +35,4 @@ Please bear with us! ;)
 
 ## Community
 * [Users mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-users)
-* [Developers mailing list](https://sourceforge.net/projects/backuppc/lists/backuppc-devel)
 * [Issue tracker](https://github.com/backuppc/backuppc/issues)
